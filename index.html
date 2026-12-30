@@ -23,9 +23,7 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--black);
@@ -66,9 +64,7 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover {
-  color: white;
-}
+nav a:hover { color: white; }
 
 .hero {
   min-height: 85vh;
@@ -147,9 +143,7 @@ section {
   margin-top: 30px;
 }
 
-.center {
-  text-align: center;
-}
+.center { text-align: center; }
 
 .center .section-text {
   margin-left: auto;
@@ -185,6 +179,35 @@ section {
   font-size: 11px;
   letter-spacing: 5px;
   color: #bbb;
+}
+
+/* ORDER BUTTONS */
+
+.order-button {
+  display: block;
+  width: calc(100% - 44px);
+  margin: 0 22px 22px;
+  padding: 17px;
+  background: white;
+  color: black;
+  border: 1px solid white;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.order-button:hover:not(:disabled) {
+  background: #222;
+  color: white;
+}
+
+.order-button.out-of-stock {
+  background: #222;
+  color: #999;
+  border-color: #444;
+  cursor: not-allowed;
 }
 
 .statement {
@@ -251,9 +274,7 @@ section {
   margin: 65px auto 0;
 }
 
-.founder-card {
-  text-align: center;
-}
+.founder-card { text-align: center; }
 
 .founder-photo {
   width: 190px;
@@ -290,9 +311,7 @@ section {
   letter-spacing: 3px;
 }
 
-.founder-instagram:hover {
-  color: white;
-}
+.founder-instagram:hover { color: white; }
 
 footer {
   padding: 70px 7% 120px;
@@ -321,9 +340,7 @@ footer {
   line-height: 3;
 }
 
-.footer-credit a:hover {
-  color: white;
-}
+.footer-credit a:hover { color: white; }
 
 /* MUSIC PLAYER */
 
@@ -374,21 +391,13 @@ footer {
     letter-spacing: 2px;
   }
 
-  .collection-grid {
-    grid-template-columns: 1fr;
-  }
+  .collection-grid { grid-template-columns: 1fr; }
 
-  .collection-item img {
-    height: 430px;
-  }
+  .collection-item img { height: 430px; }
 
-  .philosophy-grid {
-    grid-template-columns: 1fr;
-  }
+  .philosophy-grid { grid-template-columns: 1fr; }
 
-  .founders {
-    gap: 35px;
-  }
+  .founders { gap: 35px; }
 
   .founder-photo {
     width: 135px;
@@ -405,13 +414,9 @@ footer {
     letter-spacing: 1px;
   }
 
-  section {
-    padding: 80px 7%;
-  }
+  section { padding: 80px 7%; }
 
-  .footer-logo {
-    font-size: 32px;
-  }
+  .footer-logo { font-size: 32px; }
 }
 </style>
 </head>
@@ -432,223 +437,177 @@ footer {
 
 <main>
 
-  <div class="hero">
-    <div class="hero-small">INDEPENDENT FASHION LABEL</div>
-    <h1>BUILT<br>DIFFERENT.</h1>
-    <p>
-      NOT MADE TO FOLLOW.<br>
-      CREATED TO STAND APART.<br>
-      THIS IS BRVCE.
-    </p>
-    <a href="#collection" class="hero-button">EXPLORE BRVCE</a>
+<div class="hero">
+  <div class="hero-small">INDEPENDENT FASHION LABEL</div>
+  <h1>BUILT<br>DIFFERENT.</h1>
+  <p>
+    NOT MADE TO FOLLOW.<br>
+    CREATED TO STAND APART.<br>
+    THIS IS BRVCE.
+  </p>
+  <a href="#collection" class="hero-button">EXPLORE BRVCE</a>
+</div>
+
+<section id="vision" class="center">
+  <div class="section-label">01 — OUR VISION</div>
+  <h2 class="section-title">MORE THAN<br>JUST CLOTHING.</h2>
+  <p class="section-text">
+    BRVCE IS AN EXPRESSION OF IDENTITY, INDIVIDUALITY
+    AND CREATIVE FREEDOM. WE BELIEVE THAT STYLE IS
+    MORE THAN WHAT YOU WEAR. IT IS HOW YOU PRESENT
+    YOURSELF TO THE WORLD.
+  </p>
+</section>
+
+<section id="collection">
+  <div class="section-label">02 — THE COLLECTION</div>
+  <h2 class="section-title">THE BRVCE<br>UNIVERSE.</h2>
+  <p class="section-text">
+    A VISUAL EXPRESSION OF OUR WORLD.
+    FOUR IMAGES. ONE IDENTITY.
+    A CONTINUOUS EXPLORATION OF STYLE.
+  </p>
+
+  <div class="collection-grid">
+
+    <div class="collection-item">
+      <img src="Brvce%20women.jpg" alt="BRVCE women's collection">
+      <div class="collection-caption">BRVCE — WOMEN</div>
+      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+    </div>
+
+    <div class="collection-item">
+      <img src="Brvce%20man.jpg" alt="BRVCE men's collection">
+      <div class="collection-caption">BRVCE — MEN</div>
+      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+    </div>
+
+    <div class="collection-item">
+      <img src="Brvce%20girl%20.jpg" alt="BRVCE girls collection">
+      <div class="collection-caption">BRVCE — GIRLS</div>
+      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+    </div>
+
+    <div class="collection-item">
+      <img src="Brvce%20boy%20.jpg" alt="BRVCE boys collection">
+      <div class="collection-caption">BRVCE — BOYS</div>
+      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+    </div>
+
   </div>
+</section>
 
-  <section id="vision" class="center">
-    <div class="section-label">01 — OUR VISION</div>
-    <h2 class="section-title">MORE THAN<br>JUST CLOTHING.</h2>
-    <p class="section-text">
-      BRVCE IS AN EXPRESSION OF IDENTITY, INDIVIDUALITY
-      AND CREATIVE FREEDOM. WE BELIEVE THAT STYLE IS
-      MORE THAN WHAT YOU WEAR. IT IS HOW YOU PRESENT
-      YOURSELF TO THE WORLD.
-    </p>
-  </section>
+<section id="identity" class="center">
+  <div class="section-label">03 — OUR IDENTITY</div>
+  <div class="statement">
+    NO RULES.<br>
+    NO LIMITS.<br>
+    NO COPYING.
+  </div>
+  <p class="section-text">
+    WE DO NOT BELIEVE IN BEING DEFINED BY EXPECTATIONS.
+    BRVCE REPRESENTS THE COURAGE TO CREATE YOUR OWN
+    IDENTITY AND THE FREEDOM TO BE DIFFERENT.
+  </p>
+</section>
 
-  <section id="collection">
-    <div class="section-label">02 — THE COLLECTION</div>
-    <h2 class="section-title">THE BRVCE<br>UNIVERSE.</h2>
-    <p class="section-text">
-      A VISUAL EXPRESSION OF OUR WORLD.
-      FOUR IMAGES. ONE IDENTITY.
-      A CONTINUOUS EXPLORATION OF STYLE.
-    </p>
+<section id="culture">
+  <div class="section-label">04 — THE CULTURE</div>
+  <h2 class="section-title">A DIFFERENT<br>POINT OF VIEW.</h2>
 
-    <div class="collection-grid">
-
-      <div class="collection-item">
-        <img src="Brvce%20women.jpg" alt="BRVCE women's collection">
-        <div class="collection-caption">BRVCE — WOMEN</div>
-      </div>
-
-      <div class="collection-item">
-        <img src="Brvce%20man.jpg" alt="BRVCE men's collection">
-        <div class="collection-caption">BRVCE — MEN</div>
-      </div>
-
-      <div class="collection-item">
-        <img src="Brvce%20girl%20.jpg" alt="BRVCE girls collection">
-        <div class="collection-caption">BRVCE — GIRLS</div>
-      </div>
-
-      <div class="collection-item">
-        <img src="Brvce%20boy%20.jpg" alt="BRVCE boys collection">
-        <div class="collection-caption">BRVCE — BOYS</div>
-      </div>
-
+  <div class="philosophy-grid">
+    <div class="philosophy-item">
+      <h3>INDIVIDUALITY</h3>
+      <p>EVERY PERSON HAS THEIR OWN STORY. WE CELEBRATE THE FREEDOM TO EXPRESS IT.</p>
     </div>
-  </section>
 
-  <section id="identity" class="center">
-    <div class="section-label">03 — OUR IDENTITY</div>
-    <div class="statement">
-      NO RULES.<br>
-      NO LIMITS.<br>
-      NO COPYING.
+    <div class="philosophy-item">
+      <h3>CREATIVITY</h3>
+      <p>WE EXPLORE NEW IDEAS, UNEXPECTED DETAILS AND DIFFERENT PERSPECTIVES.</p>
     </div>
-    <p class="section-text">
-      WE DO NOT BELIEVE IN BEING DEFINED BY EXPECTATIONS.
-      BRVCE REPRESENTS THE COURAGE TO CREATE YOUR OWN
-      IDENTITY AND THE FREEDOM TO BE DIFFERENT.
-    </p>
-  </section>
 
-  <section id="culture">
-    <div class="section-label">04 — THE CULTURE</div>
-    <h2 class="section-title">A DIFFERENT<br>POINT OF VIEW.</h2>
-
-    <div class="philosophy-grid">
-
-      <div class="philosophy-item">
-        <h3>INDIVIDUALITY</h3>
-        <p>
-          EVERY PERSON HAS THEIR OWN STORY.
-          WE CELEBRATE THE FREEDOM TO EXPRESS IT.
-        </p>
-      </div>
-
-      <div class="philosophy-item">
-        <h3>CREATIVITY</h3>
-        <p>
-          WE EXPLORE NEW IDEAS, UNEXPECTED
-          DETAILS AND DIFFERENT PERSPECTIVES.
-        </p>
-      </div>
-
-      <div class="philosophy-item">
-        <h3>AUTHENTICITY</h3>
-        <p>
-          WE VALUE ORIGINALITY.
-          WE CREATE WITH PURPOSE AND STAY TRUE
-          TO OUR IDENTITY.
-        </p>
-      </div>
-
+    <div class="philosophy-item">
+      <h3>AUTHENTICITY</h3>
+      <p>WE VALUE ORIGINALITY. WE CREATE WITH PURPOSE AND STAY TRUE TO OUR IDENTITY.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="center">
-    <div class="section-label">05 — OUR PHILOSOPHY</div>
-    <h2 class="section-title">CREATE.<br>EVOLVE.<br>REPEAT.</h2>
-    <p class="section-text">
-      BRVCE IS A WORK IN PROGRESS.
-      ALWAYS DEVELOPING. ALWAYS EXPERIMENTING.
-      ALWAYS MOVING FORWARD.
-    </p>
-  </section>
+<section class="center">
+  <div class="section-label">05 — OUR PHILOSOPHY</div>
+  <h2 class="section-title">CREATE.<br>EVOLVE.<br>REPEAT.</h2>
+  <p class="section-text">
+    BRVCE IS A WORK IN PROGRESS.
+    ALWAYS DEVELOPING. ALWAYS EXPERIMENTING.
+    ALWAYS MOVING FORWARD.
+  </p>
+</section>
 
-  <section class="center">
-    <div class="section-label">06 — THE FUTURE</div>
-    <h2 class="section-title">THIS IS ONLY<br>THE BEGINNING.</h2>
-    <p class="section-text">
-      WE ARE BUILDING SOMETHING THAT GOES
-      BEYOND A SINGLE COLLECTION.
-      BRVCE IS A VISION THAT CONTINUES TO GROW.
-    </p>
-  </section>
+<section class="center">
+  <div class="section-label">06 — THE FUTURE</div>
+  <h2 class="section-title">THIS IS ONLY<br>THE BEGINNING.</h2>
+  <p class="section-text">
+    WE ARE BUILDING SOMETHING THAT GOES
+    BEYOND A SINGLE COLLECTION.
+    BRVCE IS A VISION THAT CONTINUES TO GROW.
+  </p>
+</section>
 
-  <section id="contact" class="center">
-    <div class="section-label">07 — CONNECT WITH BRVCE</div>
-    <h2 class="section-title">ENTER OUR<br>WORLD.</h2>
+<section id="contact" class="center">
+  <div class="section-label">07 — CONNECT WITH BRVCE</div>
+  <h2 class="section-title">ENTER OUR<br>WORLD.</h2>
 
-    <div class="social-links">
-      <a href="https://www.instagram.com/brvce.official/"
-         target="_blank" rel="noopener">INSTAGRAM</a>
+  <div class="social-links">
+    <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TIKTOK</a>
+    <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">PINTEREST</a>
+    <a href="https://wa.me/264814736120" target="_blank" rel="noopener">WHATSAPP</a>
+  </div>
+</section>
 
-      <a href="https://www.tiktok.com/@brvce.official"
-         target="_blank" rel="noopener">TIKTOK</a>
+<section class="center">
+  <div class="section-label">08 — THE PEOPLE BEHIND BRVCE</div>
+  <h2 class="section-title">THE FOUNDERS.</h2>
+  <p class="section-text">
+    THE PEOPLE BEHIND THE VISION.
+    THE BEGINNING OF SOMETHING DIFFERENT.
+  </p>
 
-      <a href="https://www.pinterest.com/brvce.official/"
-         target="_blank" rel="noopener">PINTEREST</a>
+  <div class="founders">
 
-      <a href="https://wa.me/264814736120"
-         target="_blank" rel="noopener">WHATSAPP</a>
+    <div class="founder-card">
+      <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">
+        <img class="founder-photo" src="founder1.jpg" alt="BRVCE founder">
+      </a>
+      <div class="founder-role">FOUNDER</div>
+      <h3 class="founder-name">BRVCE FOUNDER</h3>
+      <a class="founder-instagram" href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON</a>
     </div>
-  </section>
 
-  <section class="center">
-    <div class="section-label">08 — THE PEOPLE BEHIND BRVCE</div>
-    <h2 class="section-title">THE FOUNDERS.</h2>
-    <p class="section-text">
-      THE PEOPLE BEHIND THE VISION.
-      THE BEGINNING OF SOMETHING DIFFERENT.
-    </p>
-
-    <div class="founders">
-
-      <div class="founder-card">
-        <a href="https://www.instagram.com/ysl.kxngston/"
-           target="_blank" rel="noopener">
-          <img
-            class="founder-photo"
-            src="founder1.jpg"
-            alt="BRVCE founder">
-        </a>
-
-        <div class="founder-role">FOUNDER</div>
-        <h3 class="founder-name">BRVCE FOUNDER</h3>
-
-        <a class="founder-instagram"
-           href="https://www.instagram.com/ysl.kxngston/"
-           target="_blank" rel="noopener">
-          @YSL.KXNGSTON
-        </a>
-      </div>
-
-      <div class="founder-card">
-        <a href="https://www.instagram.com/dx2nnj/"
-           target="_blank" rel="noopener">
-          <img
-            class="founder-photo"
-            src="co-founder1.jpg"
-            alt="BRVCE co-founder">
-        </a>
-
-        <div class="founder-role">CO-FOUNDER</div>
-        <h3 class="founder-name">BRVCE CO-FOUNDER</h3>
-
-        <a class="founder-instagram"
-           href="https://www.instagram.com/dx2nnj/"
-           target="_blank" rel="noopener">
-          @DX2NNJ
-        </a>
-      </div>
-
+    <div class="founder-card">
+      <a href="https://www.instagram.com/dx2nnj/" target="_blank" rel="noopener">
+        <img class="founder-photo" src="co-founder1.jpg" alt="BRVCE co-founder">
+      </a>
+      <div class="founder-role">CO-FOUNDER</div>
+      <h3 class="founder-name">BRVCE CO-FOUNDER</h3>
+      <a class="founder-instagram" href="https://www.instagram.com/dx2nnj/" target="_blank" rel="noopener">@DX2NNJ</a>
     </div>
-  </section>
+
+  </div>
+</section>
 
 </main>
 
 <footer>
   <div class="footer-logo">BRVCE</div>
-
   <p class="footer-text">
     BUILT DIFFERENT.<br>
     CREATED WITH PURPOSE.
   </p>
 
   <div class="footer-credit">
-    <div>
-      FOUNDED BY
-      <a href="https://www.instagram.com/ysl.kxngston/"
-         target="_blank" rel="noopener">@YSL.KXNGSTON</a>
-    </div>
-
-    <div>
-      CO-FOUNDED BY
-      <a href="https://www.instagram.com/dx2nnj/"
-         target="_blank" rel="noopener">@DX2NNJ</a>
-    </div>
-
+    <div>FOUNDED BY <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON</a></div>
+    <div>CO-FOUNDED BY <a href="https://www.instagram.com/dx2nnj/" target="_blank" rel="noopener">@DX2NNJ</a></div>
     <div>© 2026 BRVCE. ALL RIGHTS RESERVED.</div>
   </div>
 </footer>
@@ -665,27 +624,29 @@ footer {
 </audio>
 
 <script>
-const audio = document.getElementById("brvce-audio");
-const button = document.getElementById("music-toggle");
+function showOutOfStock(button) {
+  button.textContent = "OUT OF STOCK";
+  button.classList.add("out-of-stock");
+  button.disabled = true;
+}
 
-button.addEventListener("click", async () => {
+const audio = document.getElementById("brvce-audio");
+const musicButton = document.getElementById("music-toggle");
+
+musicButton.addEventListener("click", async () => {
   if (audio.paused) {
     try {
       await audio.play();
-      button.textContent = "Ⅱ";
-      button.setAttribute("aria-label", "Pause music");
+      musicButton.textContent = "Ⅱ";
+      musicButton.setAttribute("aria-label", "Pause music");
     } catch (error) {
-      button.textContent = "▶";
+      musicButton.textContent = "▶";
     }
   } else {
     audio.pause();
-    button.textContent = "▶";
-    button.setAttribute("aria-label", "Play music");
+    musicButton.textContent = "▶";
+    musicButton.setAttribute("aria-label", "Play music");
   }
-});
-
-audio.addEventListener("ended", () => {
-  button.textContent = "▶";
 });
 </script>
 
