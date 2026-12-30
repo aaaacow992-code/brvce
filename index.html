@@ -1,435 +1,495 @@
  
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BRVCE — Independent Fashion</title>
-  <meta name="description" content="BRVCE. Independent fashion. Individual identity. Leave your mark.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRVCE — Independent Fashion</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #f2f0eb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    min-height: 85px;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 9px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #888;
+}
+
+.hero {
+    min-height: 85vh;
+    padding: 12vh 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.eyebrow {
+    color: #858585;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 14vw, 180px);
+    line-height: .78;
+    letter-spacing: -10px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #777;
+}
+
+.hero p {
+    max-width: 440px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 45px;
+}
+
+.hero-bottom {
+    margin-top: 65px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #777;
+}
+
+section {
+    padding: 110px 8%;
+    border-top: 1px solid #252525;
+}
+
+.section-number {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    font-size: clamp(38px, 7vw, 85px);
+    line-height: .95;
+    letter-spacing: -4px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.description {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 600px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.image-card img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+}
+
+.image-card p {
+    margin-top: 17px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+
+.statement {
+    padding: 150px 8%;
+    background: #111;
+    text-align: center;
+}
+
+.statement h2 {
+    font-size: clamp(45px, 10vw, 125px);
+    line-height: .9;
+    letter-spacing: -6px;
+}
+
+.statement p {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 35px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.big-word {
+    font-size: clamp(60px, 12vw, 150px);
+    font-weight: 900;
+    letter-spacing: -9px;
+    line-height: .8;
+}
+
+.number-list {
+    margin-top: 45px;
+}
+
+.number-list div {
+    padding: 23px 0;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.quote {
+    font-size: clamp(30px, 5vw, 65px);
+    line-height: 1.1;
+    max-width: 900px;
+    letter-spacing: -2px;
+}
+
+.quote span {
+    color: #777;
+}
+
+.contact {
+    text-align: center;
+    padding: 150px 8%;
+}
+
+.contact h2 {
+    font-size: clamp(55px, 12vw, 145px);
+    letter-spacing: -8px;
+}
+
+.contact p {
+    color: #999;
+    margin-top: 25px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 45px;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.socials a {
+    border-bottom: 1px solid #777;
+    padding-bottom: 8px;
+}
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+footer a {
+    color: #eee;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .image-grid,
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .image-card img {
+        height: 430px;
+    }
+
+    section {
+        padding: 85px 7%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>BRVCE</h1>
-    <p>INDEPENDENT FASHION — EST. BRVCE</p>
-    <p>LEAVE YOUR MARK.</p>
-    <hr>
-  </header>
-
-  <nav>
-    <a href="#manifesto">MANIFESTO</a> |
-    <a href="#collection">COLLECTION</a> |
-    <a href="#philosophy">PHILOSOPHY</a> |
-    <a href="#campaign">CAMPAIGN</a> |
-    <a href="#community">COMMUNITY</a>
-  </nav>
-
-  <hr>
-
-  <main>
-
-    <section>
-      <p>ISSUE 001 — THE BEGINNING</p>
-      <h2>NOT MADE TO BLEND IN.</h2>
-      <h3>BUILT DIFFERENT.</h3>
-
-      <p>
-        Fashion is not simply about getting dressed.
-        It is about identity, expression, attitude and perspective.
-      </p>
-
-      <p>
-        BRVCE exists for those who see clothing as more than fabric.
-        For those who understand that personal style can communicate
-        something words cannot.
-      </p>
-
-      <p><strong>THIS IS BRVCE. THIS IS YOUR SPACE.</strong></p>
-    </section>
-
-    <hr>
-
-    <section id="manifesto">
-      <p>01 — THE MANIFESTO</p>
-      <h2>LEAVE YOUR MARK.</h2>
-
-      <p>
-        We do not believe in dressing to satisfy everybody.
-        We believe in creating an identity that belongs to you.
-      </p>
-
-      <p>
-        Trends come and go. Opinions change. Standards are rewritten.
-        Individuality remains.
-      </p>
-
-      <blockquote>
-        "DO NOT DRESS TO BE REMEMBERED.
-        DRESS BECAUSE YOU KNOW WHO YOU ARE."
-      </blockquote>
-
-      <p>
-        BRVCE is about the freedom to experiment, the confidence
-        to be different and the courage to develop your own direction.
-      </p>
-    </section>
-
-    <hr>
-
-    <section id="philosophy">
-      <p>02 — OUR PHILOSOPHY</p>
-      <h2>THE THINKING BEHIND THE CLOTHING</h2>
-
-      <article>
-        <h3>IDENTITY</h3>
-        <p>
-          Your identity should never be decided by somebody else.
-          What you wear can become part of how you express yourself.
-          There is no universal formula for personal style.
-        </p>
-      </article>
-
-      <article>
-        <h3>EXPERIMENTATION</h3>
-        <p>
-          Fashion should leave room for discovery.
-          Different silhouettes, combinations, textures and ideas
-          can create something unexpected.
-        </p>
-      </article>
-
-      <article>
-        <h3>INDIVIDUALITY</h3>
-        <p>
-          Being different does not require permission.
-          Your personal direction is yours to develop.
-        </p>
-      </article>
-
-      <article>
-        <h3>CREATIVITY</h3>
-        <p>
-          Every idea starts somewhere.
-          BRVCE represents the ambition to take an idea
-          and give it a visual identity.
-        </p>
-      </article>
-    </section>
-
-    <hr>
-
-    <section id="collection">
-      <p>03 — THE COLLECTION ARCHIVE</p>
-      <h2>BRVCE COLLECTION</h2>
-
-      <p>
-        A look into the different sides of the BRVCE identity.
-        Each category represents another part of the brand.
-      </p>
-
-      <article>
-        <h3>01 — WOMEN</h3>
-        <img src="Brvce%20women.jpg"
-             alt="BRVCE women's fashion collection"
-             width="100%">
-        <p>
-          Personal expression without limits.
-          A category built around individuality and confidence.
-        </p>
-      </article>
-
-      <hr>
-
-      <article>
-        <h3>02 — MEN</h3>
-        <img src="Brvce%20man.jpg"
-             alt="BRVCE men's fashion collection"
-             width="100%">
-        <p>
-          A statement through personal style.
-          A space for experimentation and self-expression.
-        </p>
-      </article>
-
-      <hr>
-
-      <article>
-        <h3>03 — GIRLS</h3>
-        <img src="Brvce%20girl%20.jpg"
-             alt="BRVCE girls' fashion collection"
-             width="100%">
-        <p>
-          Creativity, character and the freedom
-          to develop an individual style.
-        </p>
-      </article>
-
-      <hr>
-
-      <article>
-        <h3>04 — BOYS</h3>
-        <img src="Brvce%20boy%20.jpg"
-             alt="BRVCE boys' fashion collection"
-             width="100%">
-        <p>
-          A different perspective on everyday fashion.
-          Express yourself in your own way.
-        </p>
-      </article>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>04 — THE AESTHETIC</p>
-      <h2>LESS ORDINARY.</h2>
-
-      <p>
-        BRVCE explores an aesthetic influenced by independent
-        fashion, underground culture and experimental design.
-      </p>
-
-      <p>
-        Minimalism meets attitude.
-        Simplicity meets character.
-        Structure meets freedom.
-      </p>
-
-      <p>
-        The goal is not to follow an existing identity.
-        The goal is to build one.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>05 — THE DESIGN LANGUAGE</p>
-      <h2>BEYOND THE EXPECTED.</h2>
-
-      <article>
-        <h3>SILHOUETTE</h3>
-        <p>
-          The shape and proportion of clothing influence
-          how an outfit communicates.
-        </p>
-      </article>
-
-      <article>
-        <h3>TEXTURE</h3>
-        <p>
-          Materials and surfaces contribute to the character
-          of a garment.
-        </p>
-      </article>
-
-      <article>
-        <h3>CONTRAST</h3>
-        <p>
-          Different elements can create visual tension.
-          Contrast gives an outfit its own personality.
-        </p>
-      </article>
-
-      <article>
-        <h3>DETAIL</h3>
-        <p>
-          Small decisions can make a big difference.
-          The smallest details deserve attention.
-        </p>
-      </article>
-    </section>
-
-    <hr>
-
-    <section id="campaign">
-      <p>06 — THE CAMPAIGN</p>
-      <h2>AN EXPRESSION OF BRVCE</h2>
-
-      <p>
-        Every brand needs a visual language.
-        For BRVCE, that language is built around atmosphere,
-        strong identity and independent thinking.
-      </p>
-
-      <blockquote>
-        "THE PURPOSE IS NOT TO LOOK LIKE EVERYONE ELSE.
-        THE PURPOSE IS TO FIND YOUR OWN DIRECTION."
-      </blockquote>
-
-      <p>
-        This is not about chasing attention.
-        It is about creating something that has meaning.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>07 — THE ARCHIVE</p>
-      <h2>THE BRVCE RECORD</h2>
-
-      <p>
-        Every new idea, design and collection becomes
-        another part of the BRVCE journey.
-      </p>
-
-      <h3>THE BEGINNING</h3>
-      <p>
-        An idea becomes a name.
-        A name becomes an identity.
-        An identity becomes a brand.
-      </p>
-
-      <h3>THE DEVELOPMENT</h3>
-      <p>
-        Building a brand requires patience, creativity
-        and the willingness to keep improving.
-      </p>
-
-      <h3>THE FUTURE</h3>
-      <p>
-        The next chapter has not been written yet.
-        That is part of the journey.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>08 — THE COMMUNITY</p>
-      <h2>MORE THAN AN AUDIENCE.</h2>
-
-      <p>
-        BRVCE is a growing creative identity.
-        The people who connect with its ideas are part
-        of what gives the brand its character.
-      </p>
-
-      <p>
-        Different backgrounds.
-        Different perspectives.
-        Different styles.
-        One shared appreciation for individuality.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>09 — A NOTE ON INDEPENDENT FASHION</p>
-      <h2>CREATE. DEVELOP. EVOLVE.</h2>
-
-      <p>
-        Independent fashion begins with an idea.
-        It grows through experimentation and develops
-        through consistency.
-      </p>
-
-      <p>
-        BRVCE aims to create a recognizable identity
-        while leaving space for new directions.
-      </p>
-
-      <p>
-        The brand is not finished.
-        It is being built.
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>10 — THE FOUNDER</p>
-      <h2>THE VISION BEHIND BRVCE</h2>
-
-      <p>
-        BRVCE was founded by someone with a vision
-        to create an independent fashion identity.
-      </p>
-
-      <p>
-        The intention is to develop something original,
-        build a recognizable brand and create a space
-        for self-expression.
-      </p>
-
-      <p>
-        Founded by
-        <a href="https://www.instagram.com/ysl.kxngston/">
-          @ysl.kxngston
-        </a>
-      </p>
-    </section>
-
-    <hr>
-
-    <section id="community">
-      <p>11 — CONNECT WITH BRVCE</p>
-      <h2>FOLLOW THE JOURNEY.</h2>
-
-      <p>
-        Discover the brand, follow its development
-        and stay connected.
-      </p>
-
-      <p>
-        INSTAGRAM:
-        <a href="https://www.instagram.com/brvce.official/">
-          @brvce.official
-        </a>
-      </p>
-
-      <p>
-        TIKTOK:
-        <a href="https://www.tiktok.com/@brvce.official">
-          @brvce.official
-        </a>
-      </p>
-
-      <p>
-        WHATSAPP:
-        <a href="https://wa.me/264814736120">
-          CONTACT BRVCE
-        </a>
-      </p>
-    </section>
-
-    <hr>
-
-    <section>
-      <p>12 — THE FINAL WORD</p>
-      <h1>BRVCE.</h1>
-      <h2>LEAVE YOUR MARK.</h2>
-
-      <p>
-        Not a copy.
-        Not an imitation.
-        Not another identity borrowed from somebody else.
-      </p>
-
-      <p>
-        An independent vision.
-        An evolving creative direction.
-        A brand with its own story to tell.
-      </p>
-
-      <h3>THIS IS ONLY THE BEGINNING.</h3>
-    </section>
-
-  </main>
-
-  <hr>
-
-  <footer>
-    <h2>BRVCE</h2>
-    <p>INDEPENDENT FASHION.</p>
-    <p>LEAVE YOUR MARK.</p>
-    <p>Founded by @ysl.kxngston</p>
-    <p>© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
-  </footer>
+<header>
+    <div class="logo">BRVCE</div>
+    <nav>
+        <a href="#vision">Vision</a>
+        <a href="#collection">Collection</a>
+        <a href="#identity">Identity</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero">
+    <div class="eyebrow">INDEPENDENT FASHION · EST. BRVCE</div>
+    <h1>BUILT<br><span>DIFFERENT.</span></h1>
+    <p>
+        BRVCE is an independent fashion label built around individuality,
+        experimentation and the freedom to exist outside expectations.
+        Clothing is more than appearance. It is identity.
+    </p>
+    <div class="hero-bottom">NOT MADE TO FOLLOW. MADE TO EXIST.</div>
+</div>
+
+<section id="vision">
+    <div class="section-number">01 / THE VISION</div>
+    <h2 class="section-heading">A DIFFERENT<br>POINT OF VIEW.</h2>
+    <p class="description">
+        We believe fashion should challenge the ordinary.
+        BRVCE takes inspiration from underground culture,
+        avant-garde design, unconventional silhouettes and
+        the beauty of simplicity.
+        <br><br>
+        We are interested in what happens when clothing becomes
+        a statement rather than simply something to wear.
+    </p>
+</section>
+
+<div class="statement">
+    <h2>NO<br>IMITATION.</h2>
+    <p>INDIVIDUALITY IS THE FOUNDATION.</p>
+</div>
+
+<section id="collection">
+    <div class="section-number">02 / THE COLLECTION</div>
+    <h2 class="section-heading">THE BRVCE<br>UNIVERSE.</h2>
+    <p class="description">
+        A visual exploration of identity, form and attitude.
+        Every piece belongs to a larger conversation about
+        personal expression.
+    </p>
+
+    <div class="image-grid">
+        <div class="image-card">
+            <img src="Brvce%20women.jpg" alt="BRVCE women's fashion">
+            <p>01 — WOMENSWEAR</p>
+        </div>
+        <div class="image-card">
+            <img src="Brvce%20man.jpg" alt="BRVCE men's fashion">
+            <p>02 — MENSWEAR</p>
+        </div>
+        <div class="image-card">
+            <img src="Brvce%20girl%20.jpg" alt="BRVCE girls fashion">
+            <p>03 — YOUTH EXPRESSION</p>
+        </div>
+        <div class="image-card">
+            <img src="Brvce%20boy%20.jpg" alt="BRVCE boys fashion">
+            <p>04 — EVERYDAY FORM</p>
+        </div>
+    </div>
+</section>
+
+<section id="identity">
+    <div class="section-number">03 / IDENTITY</div>
+    <div class="split">
+        <div class="big-word">MORE<br>THAN<br>CLOTHES.</div>
+        <div>
+            <h2 class="section-heading">WEAR<br>YOURSELF.</h2>
+            <p class="description">
+                BRVCE represents the people who refuse to be
+                reduced to a label. The quiet ones, the creative
+                ones, the outsiders and the individuals who
+                choose their own direction.
+                <br><br>
+                Our identity is not built around fitting in.
+                It is built around having the confidence to
+                stand apart.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-number">04 / DESIGN LANGUAGE</div>
+    <h2 class="section-heading">FORM OVER<br>EXPECTATION.</h2>
+    <p class="description">
+        Inspired by experimental fashion and independent
+        design movements, BRVCE explores contrast:
+        structure and freedom, simplicity and complexity,
+        darkness and expression.
+        <br><br>
+        We value thoughtful details, strong visual identities
+        and designs that leave room for interpretation.
+    </p>
+
+    <div class="number-list">
+        <div><span>01</span><span>EXPERIMENTAL THINKING</span></div>
+        <div><span>02</span><span>INDIVIDUAL EXPRESSION</span></div>
+        <div><span>03</span><span>UNDERGROUND INFLUENCE</span></div>
+        <div><span>04</span><span>INDEPENDENT IDENTITY</span></div>
+    </div>
+</section>
+
+<div class="statement">
+    <h2>CREATE<br>YOUR OWN<br>RULES.</h2>
+    <p>BRVCE — AN INDEPENDENT PERSPECTIVE.</p>
+</div>
+
+<section>
+    <div class="section-number">05 / THE CULTURE</div>
+    <h2 class="section-heading">BEYOND<br>THE GARMENT.</h2>
+    <p class="description">
+        Fashion does not exist in isolation. It connects to
+        music, architecture, photography, art and the streets.
+        These worlds influence how we see clothing and how
+        we understand identity.
+        <br><br>
+        BRVCE is part of that conversation.
+        A label with room to evolve, experiment and grow.
+    </p>
+</section>
+
+<section>
+    <div class="section-number">06 / THE PHILOSOPHY</div>
+    <p class="quote">
+        "The objective is not to become what everyone expects.
+        It is to discover <span>what you can become</span>
+        when expectations no longer define you."
+    </p>
+</section>
+
+<section>
+    <div class="section-number">07 / OUR DIRECTION</div>
+    <h2 class="section-heading">ALWAYS<br>EVOLVING.</h2>
+    <p class="description">
+        BRVCE is a growing creative project.
+        Our direction is shaped by new ideas, new perspectives
+        and a constant interest in what fashion can become.
+        <br><br>
+        The future is not a fixed image.
+        It is something we continue to create.
+    </p>
+</section>
+
+<section>
+    <div class="section-number">08 / THE PRINCIPLES</div>
+    <h2 class="section-heading">WHAT WE<br>STAND FOR.</h2>
+
+    <div class="number-list">
+        <div><span>01</span><span>AUTHENTICITY</span></div>
+        <div><span>02</span><span>CREATIVITY</span></div>
+        <div><span>03</span><span>INDEPENDENCE</span></div>
+        <div><span>04</span><span>EXPRESSION</span></div>
+        <div><span>05</span><span>EVOLUTION</span></div>
+    </div>
+</section>
+
+<section>
+    <div class="section-number">09 / THE STATEMENT</div>
+    <h2 class="section-heading">NOT FOR<br>EVERYONE.</h2>
+    <p class="description">
+        BRVCE does not need to be understood by everybody.
+        It exists for people who connect with its perspective,
+        appreciate its creative direction and believe in
+        expressing themselves without permission.
+    </p>
+</section>
+
+<div class="statement">
+    <h2>THIS IS<br>BRVCE.</h2>
+    <p>INDEPENDENT BY NATURE.</p>
+</div>
+
+<section id="contact" class="contact">
+    <div class="section-number">10 / CONNECT</div>
+    <h2>FIND<br>BRVCE.</h2>
+    <p>FOLLOW THE MOVEMENT.</p>
+
+    <div class="socials">
+        <a href="https://www.instagram.com/brvce.official/" target="_blank">INSTAGRAM</a>
+        <a href="https://www.tiktok.com/@brvce.official" target="_blank">TIKTOK</a>
+        <a href="https://wa.me/264814736120" target="_blank">WHATSAPP</a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <span>© 2026 BRVCE. ALL RIGHTS RESERVED.</span>
+    <span>FOUNDED BY
+        <a href="https://www.instagram.com/ysl.kxngston/" target="_blank">@YSL.KXNGSTON</a>
+    </span>
+    <span>BUILT DIFFERENT.</span>
+</footer>
 
 </body>
 </html>
