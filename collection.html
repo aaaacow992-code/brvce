@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection | BRVCE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .collection-intro {
+      padding: 120px 8% 80px;
+      background: #101010;
+    }
+
+    .collection-intro h1 {
+      font-size: clamp(75px, 13vw, 160px);
+    }
+
+    .collection-intro p:last-child {
+      color: #999;
+      margin-top: 25px;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .collection-grid {
+      padding: 60px 8%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .collection-item {
+      background: #111;
+      overflow: hidden;
+    }
+
+    .collection-item img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s;
+    }
+
+    .collection-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .collection-info {
+      padding: 22px;
+    }
+
+    .collection-info h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .collection-info p {
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .collection-message {
+      padding: 120px 8%;
+      text-align: center;
+      background: #f2f2f0;
+      color: #080808;
+    }
+
+    .collection-message h2 {
+      font-size: clamp(55px, 10vw, 110px);
+    }
+
+    .collection-message p {
+      margin-top: 25px;
+      letter-spacing: 2px;
+      font-size: 11px;
+    }
+
+    @media(max-width:700px) {
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-item img {
+        height: 450px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">BRVCE<span>.</span></a>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">OUR STORY</a>
+    <a href="collection.html">COLLECTION</a>
+    <a href="lookbook.html">LOOKBOOK</a>
+    <a href="founder.html">FOUNDER</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<section class="collection-intro">
+  <p class="eyebrow">BRVCE — CLOTHING</p>
+  <h1>THE<br>COLLECTION.</h1>
+  <p>DESIGNED TO STAND OUT. CREATED TO LEAVE A MARK.</p>
+</section>
+
+<section class="collection-grid">
+
+  <article class="collection-item">
+    <img src="Brvce%20women.jpg" alt="BRVCE women's collection">
+    <div class="collection-info">
+      <h2>WOMEN</h2>
+      <p>CONFIDENCE IN EVERY DETAIL.</p>
+    </div>
+  </article>
+
+  <article class="collection-item">
+    <img src="Brvce%20man.jpg" alt="BRVCE men's collection">
+    <div class="collection-info">
+      <h2>MEN</h2>
+      <p>DEFINED BY YOUR OWN IDENTITY.</p>
+    </div>
+  </article>
+
+  <article class="collection-item">
+    <img src="Brvce%20girl%20.jpg" alt="BRVCE girls collection">
+    <div class="collection-info">
+      <h2>GIRLS</h2>
+      <p>ORIGINALITY WITHOUT LIMITS.</p>
+    </div>
+  </article>
+
+  <article class="collection-item">
+    <img src="Brvce%20boy%20.jpg" alt="BRVCE boys collection">
+    <div class="collection-info">
+      <h2>BOYS</h2>
+      <p>MAKE YOUR PRESENCE KNOWN.</p>
+    </div>
+  </article>
+
+</section>
+
+<section class="collection-message">
+  <h2>LEAVE YOUR MARK.</h2>
+  <p>BRVCE — MORE THAN A NAME.</p>
+</section>
+
+<footer>
+  <p>BRVCE — LEAVE YOUR MARK.</p>
+  <p>Founded by <a href="https://www.instagram.com/ysl.kxngston/" target="_blank">@ysl.kxngston</a></p>
+  <p>© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</body>
+</html>
