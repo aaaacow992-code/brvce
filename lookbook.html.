@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lookbook | BRVCE</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.lookbook-hero {
+  padding: 120px 8%;
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #111;
+}
+
+.lookbook-hero h1 {
+  font-size: clamp(75px, 14vw, 170px);
+}
+
+.lookbook-hero p:last-child {
+  color: #999;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.lookbook-grid {
+  padding: 70px 7%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.lookbook-card {
+  position: relative;
+  overflow: hidden;
+  background: #151515;
+}
+
+.lookbook-card img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s;
+}
+
+.lookbook-card:hover img {
+  transform: scale(1.04);
+}
+
+.lookbook-caption {
+  padding: 20px;
+}
+
+.lookbook-caption h2 {
+  font-size: 30px;
+}
+
+.lookbook-caption p {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.lookbook-quote {
+  background: #f2f2f0;
+  color: #080808;
+  text-align: center;
+  padding: 120px 8%;
+}
+
+.lookbook-quote h2 {
+  font-size: clamp(55px, 10vw, 110px);
+}
+
+.lookbook-quote p {
+  margin-top: 25px;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+@media(max-width:700px) {
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-card img {
+    height: 480px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">BRVCE<span>.</span></a>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">OUR STORY</a>
+    <a href="collection.html">COLLECTION</a>
+    <a href="lookbook.html">LOOKBOOK</a>
+    <a href="founder.html">FOUNDER</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<section class="lookbook-hero">
+  <p class="eyebrow">BRVCE VISUAL ARCHIVE</p>
+  <h1>THE<br>LOOKBOOK.</h1>
+  <p>STYLE IS PERSONAL. IDENTITY IS EVERYTHING.</p>
+</section>
+
+<section class="lookbook-grid">
+
+  <article class="lookbook-card">
+    <img src="Brvce%20women.jpg" alt="BRVCE women's fashion">
+    <div class="lookbook-caption">
+      <h2>01 — WOMEN</h2>
+      <p>OWN YOUR IDENTITY.</p>
+    </div>
+  </article>
+
+  <article class="lookbook-card">
+    <img src="Brvce%20man.jpg" alt="BRVCE men's fashion">
+    <div class="lookbook-caption">
+      <h2>02 — MEN</h2>
+      <p>DEFINED BY CHARACTER.</p>
+    </div>
+  </article>
+
+  <article class="lookbook-card">
+    <img src="Brvce%20girl%20.jpg" alt="BRVCE girls fashion">
+    <div class="lookbook-caption">
+      <h2>03 — GIRLS</h2>
+      <p>MAKE IT YOUR OWN.</p>
+    </div>
+  </article>
+
+  <article class="lookbook-card">
+    <img src="Brvce%20boy%20.jpg" alt="BRVCE boys fashion">
+    <div class="lookbook-caption">
+      <h2>04 — BOYS</h2>
+      <p>NEVER BLEND IN.</p>
+    </div>
+  </article>
+
+</section>
+
+<section class="lookbook-quote">
+  <h2>LEAVE YOUR MARK.</h2>
+  <p>THIS IS BRVCE.</p>
+</section>
+
+<footer>
+  <p>BRVCE — LEAVE YOUR MARK.</p>
+  <p>Founded by <a href="https://www.instagram.com/ysl.kxngston/" target="_blank">@ysl.kxngston</a></p>
+  <p>© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</body>
+</html>
