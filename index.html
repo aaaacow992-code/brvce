@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>BRVCE — Built Different</title>
 
 <style>
@@ -53,7 +54,6 @@ nav a {
     font-size: 10px;
     letter-spacing: 3px;
     color: #aaa;
-    transition: .3s;
 }
 
 nav a:hover,
@@ -78,7 +78,7 @@ nav a:hover,
 
 .hero h1 {
     font-size: clamp(65px, 13vw, 160px);
-    line-height: 1.05;
+    line-height: 1.08;
     letter-spacing: 8px;
     font-weight: 900;
 }
@@ -116,7 +116,7 @@ section {
 
 .heading {
     font-size: clamp(38px, 7vw, 85px);
-    line-height: 1.15;
+    line-height: 1.2;
     letter-spacing: 4px;
     margin-bottom: 35px;
     font-weight: 800;
@@ -137,7 +137,7 @@ section {
 
 .banner h2 {
     font-size: clamp(45px, 10vw, 120px);
-    line-height: 1.15;
+    line-height: 1.2;
     letter-spacing: 7px;
 }
 
@@ -265,6 +265,44 @@ footer a {
     color: #eee;
 }
 
+/* MUSIC PLAYER */
+
+#music-player {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 999;
+    background: #151515;
+    border: 1px solid #444;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+}
+
+#music-toggle {
+    background: transparent;
+    color: white;
+    border: 1px solid #777;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#music-player p {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+#music-player span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
 @media(max-width: 700px) {
     header {
         flex-direction: column;
@@ -295,6 +333,12 @@ footer a {
 
     .banner h2 {
         letter-spacing: 3px;
+    }
+
+    #music-player {
+        bottom: 12px;
+        right: 12px;
+        padding: 10px 13px;
     }
 }
 </style>
@@ -334,7 +378,6 @@ footer a {
 
 <section id="vision">
     <div class="section-number">01 — OUR VISION</div>
-
     <h2 class="heading">BEYOND THE<br>ORDINARY.</h2>
 
     <p class="description">
@@ -359,7 +402,6 @@ footer a {
 
 <section id="collection">
     <div class="section-number">02 — THE COLLECTION</div>
-
     <h2 class="heading">A STUDY IN<br>EXPRESSION.</h2>
 
     <p class="description">
@@ -418,7 +460,6 @@ footer a {
 
 <section>
     <div class="section-number">04 — DESIGN LANGUAGE</div>
-
     <h2 class="heading">FORM MEETS<br>EXPRESSION.</h2>
 
     <p class="description">
@@ -449,7 +490,6 @@ footer a {
 
 <section>
     <div class="section-number">05 — THE CULTURE</div>
-
     <h2 class="heading">INSPIRED BY<br>EVERYTHING.</h2>
 
     <p class="description">
@@ -478,7 +518,6 @@ footer a {
 
 <section>
     <div class="section-number">07 — THE FUTURE</div>
-
     <h2 class="heading">ALWAYS<br>EVOLVING.</h2>
 
     <p class="description">
@@ -494,7 +533,6 @@ footer a {
 
 <section>
     <div class="section-number">08 — OUR PRINCIPLES</div>
-
     <h2 class="heading">WHAT WE<br>REPRESENT.</h2>
 
     <div class="list">
@@ -508,7 +546,6 @@ footer a {
 
 <section>
     <div class="section-number">09 — THE STATEMENT</div>
-
     <h2 class="heading">NOT MADE<br>TO FOLLOW.</h2>
 
     <p class="description">
@@ -528,19 +565,17 @@ footer a {
 
 <section id="contact" class="contact">
     <div class="section-number">10 — CONNECT WITH US</div>
-
     <h2>FIND<br>BRVCE.</h2>
-
     <p>FOLLOW OUR WORLD.</p>
 
     <div class="socials">
-        <a href="https://www.instagram.com/brvce.official/" target="_blank">INSTAGRAM</a>
+        <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">INSTAGRAM</a>
 
-        <a href="https://www.tiktok.com/@brvce.official" target="_blank">TIKTOK</a>
+        <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TIKTOK</a>
 
-        <a href="https://www.pinterest.com/brvce.official/" target="_blank">PINTEREST</a>
+        <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">PINTEREST</a>
 
-        <a href="https://wa.me/264814736120" target="_blank">WHATSAPP</a>
+        <a href="https://wa.me/264814736120" target="_blank" rel="noopener">WHATSAPP</a>
     </div>
 </section>
 
@@ -551,13 +586,50 @@ footer a {
 
     <span>
         FOUNDED BY
-        <a href="https://www.instagram.com/ysl.kxngston/" target="_blank">
+        <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">
             @YSL.KXNGSTON
         </a>
     </span>
 
     <span>BUILT DIFFERENT.</span>
 </footer>
+
+<!-- BRVCE MUSIC PLAYER -->
+
+<div id="music-player">
+    <button id="music-toggle" aria-label="Play music">▶</button>
+
+    <div>
+        <p>NOW PLAYING</p>
+        <span>SHADOWS OF EVIL</span>
+    </div>
+</div>
+
+<audio id="brvce-audio" loop preload="none">
+    <source src="Shadows%20of%20evil.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("brvce-audio");
+const toggle = document.getElementById("music-toggle");
+
+toggle.addEventListener("click", async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+            toggle.textContent = "Ⅱ";
+            toggle.setAttribute("aria-label", "Pause music");
+        } catch (error) {
+            toggle.textContent = "▶";
+            alert("Music could not be played. Check that Shadows of evil.mp3 is uploaded to your repository.");
+        }
+    } else {
+        audio.pause();
+        toggle.textContent = "▶";
+        toggle.setAttribute("aria-label", "Play music");
+    }
+});
+</script>
 
 </body>
 </html>
