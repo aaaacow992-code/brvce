@@ -17,11 +17,7 @@
   --line: #292929;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
@@ -32,10 +28,7 @@ body {
   overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 header {
   min-height: 85px;
@@ -52,16 +45,12 @@ header {
   letter-spacing: 9px;
 }
 
-nav {
-  display: flex;
-  gap: 28px;
-}
+nav { display: flex; gap: 25px; }
 
 nav a {
   font-size: 10px;
   letter-spacing: 3px;
   color: #aaa;
-  transition: .3s;
 }
 
 nav a:hover { color: white; }
@@ -92,7 +81,6 @@ nav a:hover { color: white; }
 }
 
 .hero p {
-  max-width: 500px;
   color: #999;
   font-size: 12px;
   letter-spacing: 4px;
@@ -170,9 +158,7 @@ section {
   transition: transform .7s;
 }
 
-.collection-item:hover img {
-  transform: scale(1.035);
-}
+.collection-item:hover img { transform: scale(1.035); }
 
 .collection-caption {
   padding: 22px;
@@ -180,8 +166,6 @@ section {
   letter-spacing: 5px;
   color: #bbb;
 }
-
-/* ORDER BUTTONS */
 
 .order-button {
   display: block;
@@ -198,16 +182,9 @@ section {
   transition: .3s;
 }
 
-.order-button:hover:not(:disabled) {
+.order-button:hover {
   background: #222;
   color: white;
-}
-
-.order-button.out-of-stock {
-  background: #222;
-  color: #999;
-  border-color: #444;
-  cursor: not-allowed;
 }
 
 .statement {
@@ -256,7 +233,6 @@ section {
   color: #aaa;
   border-bottom: 1px solid #555;
   padding-bottom: 8px;
-  transition: .3s;
 }
 
 .social-links a:hover {
@@ -284,12 +260,6 @@ section {
   border: 1px solid #444;
   display: block;
   margin: 0 auto 28px;
-  transition: transform .4s, border-color .4s;
-}
-
-.founder-photo:hover {
-  transform: scale(1.04);
-  border-color: white;
 }
 
 .founder-role {
@@ -311,7 +281,113 @@ section {
   letter-spacing: 3px;
 }
 
-.founder-instagram:hover { color: white; }
+/* ORDER FORM */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.88);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.modal.show { display: flex; }
+
+.order-box {
+  width: 100%;
+  max-width: 500px;
+  background: #111;
+  border: 1px solid #444;
+  padding: 35px;
+  position: relative;
+  margin: auto;
+}
+
+.close-modal {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.order-heading {
+  font-size: 27px;
+  letter-spacing: 7px;
+  margin: 15px 0;
+}
+
+.order-description {
+  color: #999;
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+}
+
+.order-box label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #bbb;
+  margin: 20px 0 9px;
+}
+
+.order-box input,
+.order-box select {
+  width: 100%;
+  padding: 15px;
+  background: #080808;
+  border: 1px solid #444;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 0;
+}
+
+.order-box input:focus,
+.order-box select:focus {
+  outline: 1px solid white;
+}
+
+.order-box input::placeholder { color: #666; }
+
+.submit-order {
+  width: 100%;
+  padding: 17px;
+  margin-top: 25px;
+  background: white;
+  color: black;
+  border: none;
+  font-size: 10px;
+  letter-spacing: 4px;
+  cursor: pointer;
+}
+
+.submit-order:hover {
+  background: #ccc;
+}
+
+.form-note {
+  font-size: 9px;
+  color: #888;
+  line-height: 1.8;
+  margin-top: 17px;
+}
+
+.form-message {
+  font-size: 11px;
+  color: #ddd;
+  line-height: 1.8;
+  margin-top: 15px;
+}
 
 footer {
   padding: 70px 7% 120px;
@@ -339,8 +415,6 @@ footer {
   letter-spacing: 3px;
   line-height: 3;
 }
-
-.footer-credit a:hover { color: white; }
 
 /* MUSIC PLAYER */
 
@@ -371,10 +445,9 @@ footer {
   height: 35px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 13px;
 }
 
-@media(max-width: 700px) {
+@media(max-width:700px) {
   header {
     flex-direction: column;
     gap: 23px;
@@ -391,13 +464,14 @@ footer {
     letter-spacing: 2px;
   }
 
-  .collection-grid { grid-template-columns: 1fr; }
+  .collection-grid,
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+  }
 
   .collection-item img { height: 430px; }
 
-  .philosophy-grid { grid-template-columns: 1fr; }
-
-  .founders { gap: 35px; }
+  .founders { gap: 25px; }
 
   .founder-photo {
     width: 135px;
@@ -405,8 +479,8 @@ footer {
   }
 
   .founder-name {
-    font-size: 15px;
-    letter-spacing: 3px;
+    font-size: 14px;
+    letter-spacing: 2px;
   }
 
   .founder-instagram {
@@ -415,6 +489,8 @@ footer {
   }
 
   section { padding: 80px 7%; }
+
+  .order-box { padding: 25px; }
 
   .footer-logo { font-size: 32px; }
 }
@@ -425,7 +501,6 @@ footer {
 
 <header>
   <a href="#" class="logo">BRVCE</a>
-
   <nav>
     <a href="#vision">VISION</a>
     <a href="#collection">COLLECTION</a>
@@ -440,11 +515,7 @@ footer {
 <div class="hero">
   <div class="hero-small">INDEPENDENT FASHION LABEL</div>
   <h1>BUILT<br>DIFFERENT.</h1>
-  <p>
-    NOT MADE TO FOLLOW.<br>
-    CREATED TO STAND APART.<br>
-    THIS IS BRVCE.
-  </p>
+  <p>NOT MADE TO FOLLOW.<br>CREATED TO STAND APART.<br>THIS IS BRVCE.</p>
   <a href="#collection" class="hero-button">EXPLORE BRVCE</a>
 </div>
 
@@ -473,25 +544,25 @@ footer {
     <div class="collection-item">
       <img src="Brvce%20women.jpg" alt="BRVCE women's collection">
       <div class="collection-caption">BRVCE — WOMEN</div>
-      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+      <button class="order-button" onclick="openOrder('BRVCE — WOMEN')">ORDER NOW</button>
     </div>
 
     <div class="collection-item">
       <img src="Brvce%20man.jpg" alt="BRVCE men's collection">
       <div class="collection-caption">BRVCE — MEN</div>
-      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+      <button class="order-button" onclick="openOrder('BRVCE — MEN')">ORDER NOW</button>
     </div>
 
     <div class="collection-item">
       <img src="Brvce%20girl%20.jpg" alt="BRVCE girls collection">
       <div class="collection-caption">BRVCE — GIRLS</div>
-      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+      <button class="order-button" onclick="openOrder('BRVCE — GIRLS')">ORDER NOW</button>
     </div>
 
     <div class="collection-item">
       <img src="Brvce%20boy%20.jpg" alt="BRVCE boys collection">
       <div class="collection-caption">BRVCE — BOYS</div>
-      <button class="order-button" onclick="showOutOfStock(this)">ORDER NOW</button>
+      <button class="order-button" onclick="openOrder('BRVCE — BOYS')">ORDER NOW</button>
     </div>
 
   </div>
@@ -520,12 +591,10 @@ footer {
       <h3>INDIVIDUALITY</h3>
       <p>EVERY PERSON HAS THEIR OWN STORY. WE CELEBRATE THE FREEDOM TO EXPRESS IT.</p>
     </div>
-
     <div class="philosophy-item">
       <h3>CREATIVITY</h3>
       <p>WE EXPLORE NEW IDEAS, UNEXPECTED DETAILS AND DIFFERENT PERSPECTIVES.</p>
     </div>
-
     <div class="philosophy-item">
       <h3>AUTHENTICITY</h3>
       <p>WE VALUE ORIGINALITY. WE CREATE WITH PURPOSE AND STAY TRUE TO OUR IDENTITY.</p>
@@ -561,7 +630,7 @@ footer {
     <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">INSTAGRAM</a>
     <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TIKTOK</a>
     <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">PINTEREST</a>
-    <a href="https://wa.me/264814736120" target="_blank" rel="noopener">WHATSAPP</a>
+    <a href="https://wa.me/264816958435" target="_blank" rel="noopener">WHATSAPP</a>
   </div>
 </section>
 
@@ -612,6 +681,74 @@ footer {
   </div>
 </footer>
 
+<!-- ORDER FORM -->
+
+<div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-heading">
+  <div class="order-box">
+    <button class="close-modal" onclick="closeOrder()" aria-label="Close">&times;</button>
+
+    <div class="section-label">BRVCE — ORDER REQUEST</div>
+    <h2 class="order-heading" id="order-heading">PLACE YOUR<br>REQUEST.</h2>
+
+    <p class="order-description">
+      ENTER YOUR DETAILS TO REQUEST THIS ITEM.
+      ALL FIELDS ARE REQUIRED.
+    </p>
+
+    <form id="order-form">
+      <label for="customer-name">FULL NAME</label>
+      <input
+        id="customer-name"
+        name="name"
+        type="text"
+        placeholder="Your full name"
+        minlength="2"
+        maxlength="80"
+        autocomplete="name"
+        required>
+
+      <label for="customer-email">GMAIL ADDRESS</label>
+      <input
+        id="customer-email"
+        name="email"
+        type="email"
+        placeholder="yourname@gmail.com"
+        maxlength="254"
+        autocomplete="email"
+        required>
+
+      <label for="customer-phone">PHONE NUMBER WITH COUNTRY CODE</label>
+      <input
+        id="customer-phone"
+        name="phone"
+        type="tel"
+        placeholder="+264..."
+        minlength="8"
+        maxlength="16"
+        autocomplete="tel"
+        required>
+
+      <label for="customer-item">CLOTHING ITEM</label>
+      <select id="customer-item" name="item" required>
+        <option value="">Select an item</option>
+        <option value="BRVCE — WOMEN">BRVCE — WOMEN</option>
+        <option value="BRVCE — MEN">BRVCE — MEN</option>
+        <option value="BRVCE — GIRLS">BRVCE — GIRLS</option>
+        <option value="BRVCE — BOYS">BRVCE — BOYS</option>
+      </select>
+
+      <button type="submit" class="submit-order">SUBMIT ORDER REQUEST</button>
+
+      <p class="form-note">
+        Your contact details will be included in your order request.
+        Please only submit details you are comfortable sharing with BRVCE.
+      </p>
+
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
 <!-- MUSIC PLAYER -->
 
 <div class="music-player">
@@ -624,11 +761,84 @@ footer {
 </audio>
 
 <script>
-function showOutOfStock(button) {
-  button.textContent = "OUT OF STOCK";
-  button.classList.add("out-of-stock");
-  button.disabled = true;
+const modal = document.getElementById("order-modal");
+const orderForm = document.getElementById("order-form");
+const itemSelect = document.getElementById("customer-item");
+const message = document.getElementById("form-message");
+
+function openOrder(item) {
+  modal.classList.add("show");
+  itemSelect.value = item;
+  message.textContent = "";
+  document.getElementById("customer-name").focus();
 }
+
+function closeOrder() {
+  modal.classList.remove("show");
+}
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) closeOrder();
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeOrder();
+});
+
+orderForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!orderForm.reportValidity()) return;
+
+  const name = document.getElementById("customer-name").value.trim();
+  const email = document.getElementById("customer-email").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const item = itemSelect.value;
+
+  const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+  const phonePattern = /^\+[1-9]\d{7,14}$/;
+
+  if (name.length < 2) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  if (!gmailPattern.test(email)) {
+    message.textContent = "Please enter a valid Gmail address ending in @gmail.com.";
+    return;
+  }
+
+  if (!phonePattern.test(phone)) {
+    message.textContent = "Enter a valid international phone number, including + and your country code.";
+    return;
+  }
+
+  if (!item) {
+    message.textContent = "Please select a clothing item.";
+    return;
+  }
+
+  const subject = "NEW BRVCE ORDER REQUEST";
+  const body =
+    "NEW BRVCE ORDER REQUEST\n\n" +
+    "Customer name: " + name + "\n" +
+    "Customer Gmail: " + email + "\n" +
+    "Customer phone: " + phone + "\n" +
+    "Requested item: " + item + "\n\n" +
+    "This is an order request, not a confirmed purchase.";
+
+  const mailto =
+    "mailto:Kingstonbebetoj@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  message.textContent =
+    "Your details are valid. Opening your email app with the order request. You must press Send to deliver it.";
+
+  window.location.href = mailto;
+});
+
+// MUSIC
 
 const audio = document.getElementById("brvce-audio");
 const musicButton = document.getElementById("music-toggle");
