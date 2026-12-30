@@ -11,94 +11,150 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
     background: #080808;
-    color: white;
+    color: #fff;
     font-family: Arial, sans-serif;
 }
 
+a { color: inherit; }
+
 header {
-    padding: 25px 20px;
     text-align: center;
+    padding: 28px 15px;
     border-bottom: 1px solid #292929;
 }
 
 .logo {
-    font-size: 42px;
+    font-size: 48px;
     font-weight: 900;
-    letter-spacing: 8px;
+    letter-spacing: 10px;
 }
 
 .tagline {
     color: #aaa;
-    letter-spacing: 5px;
     font-size: 11px;
+    letter-spacing: 6px;
     margin-top: 8px;
 }
 
 nav {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    padding: 18px;
-    border-bottom: 1px solid #292929;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 20px 12px;
+    background: #101010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #aaa;
 }
 
 .hero {
-    min-height: 330px;
+    min-height: 570px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 40px 20px;
+    background: linear-gradient(180deg, #171717, #080808);
 }
 
 .hero h1 {
-    font-size: clamp(40px, 9vw, 75px);
-    letter-spacing: 5px;
+    font-size: clamp(45px, 10vw, 100px);
+    letter-spacing: 7px;
+    font-weight: 900;
 }
 
 .hero p {
     color: #aaa;
-    margin-top: 15px;
+    letter-spacing: 5px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 30px;
+    border: 1px solid white;
+    text-decoration: none;
     letter-spacing: 3px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    color: black;
 }
 
 .section {
-    padding: 55px 20px;
-    max-width: 1100px;
+    padding: 90px 22px;
+    max-width: 1150px;
     margin: auto;
 }
 
 .section-title {
     text-align: center;
-    font-size: 26px;
-    letter-spacing: 5px;
-    margin-bottom: 35px;
+    font-size: 30px;
+    letter-spacing: 6px;
+    margin-bottom: 30px;
 }
 
-.about {
+.section-subtitle {
+    color: #888;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 45px;
+}
+
+.about-text {
+    max-width: 750px;
+    margin: auto;
     text-align: center;
     color: #aaa;
-    line-height: 1.8;
-    max-width: 650px;
-    margin: auto;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.statement {
+    background: #151515;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.statement h2 {
+    font-size: clamp(25px, 5vw, 45px);
+    letter-spacing: 5px;
+}
+
+.statement p {
+    color: #999;
+    margin-top: 18px;
+    letter-spacing: 2px;
 }
 
 .gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 20px;
 }
 
 .gallery-item {
@@ -109,49 +165,136 @@ nav a {
 
 .gallery-item img {
     width: 100%;
-    height: 380px;
+    height: 420px;
     object-fit: cover;
     display: block;
+    transition: transform .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.03);
 }
 
 .gallery-item h3 {
-    padding: 18px;
+    padding: 22px;
     text-align: center;
-    letter-spacing: 3px;
     font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.collection-info {
+    text-align: center;
+    color: #999;
+    line-height: 2;
+    max-width: 650px;
+    margin: 45px auto 0;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.value-card {
+    background: #141414;
+    border: 1px solid #292929;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.value-card h3 {
+    letter-spacing: 3px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.value-card p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
 .contact {
     text-align: center;
-    line-height: 2.5;
     color: #aaa;
+    line-height: 2.8;
 }
 
 .contact a {
+    text-decoration: none;
+    color: white;
+}
+
+.contact a:hover,
+footer a:hover {
+    color: #aaa;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    text-decoration: none;
+    border: 1px solid #444;
+    padding: 13px 22px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: white;
+    color: black;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 45px 20px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 2.5;
+}
+
+footer a {
     color: white;
     text-decoration: none;
 }
 
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    border-top: 1px solid #292929;
-    color: #777;
-    font-size: 12px;
-    line-height: 2;
+.footer-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    margin-bottom: 10px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
     .gallery {
         grid-template-columns: 1fr;
     }
 
     .gallery-item img {
-        height: 350px;
+        height: 390px;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 18px;
     }
 
     nav {
-        gap: 18px;
+        gap: 17px;
     }
 }
 </style>
@@ -168,25 +311,49 @@ footer {
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
     <a href="#collection">COLLECTION</a>
+    <a href="#values">OUR VALUES</a>
     <a href="#contact">CONTACT</a>
 </nav>
 
 <section class="hero" id="home">
-    <h1>MAKE YOUR MARK.</h1>
-    <p>THIS IS BRVCE.</p>
+    <h1>BRVCE.</h1>
+    <p>NOT MADE TO FOLLOW. MADE TO STAND OUT.</p>
+    <a href="#collection" class="hero-button">EXPLORE BRVCE</a>
 </section>
 
 <section class="section" id="about">
-    <h2 class="section-title">ABOUT BRVCE</h2>
-    <p class="about">
-        BRVCE is more than a name. It represents confidence,
-        individuality and the courage to stand out.
-        Be yourself. Make your mark. Leave your mark.
-    </p>
+    <h2 class="section-title">THE BRVCE STORY</h2>
+    <p class="section-subtitle">MORE THAN JUST A NAME.</p>
+
+    <div class="about-text">
+        <p>
+            BRVCE is a clothing brand built around individuality,
+            confidence and self-expression. We believe that what
+            you wear should represent who you are, not who the
+            world expects you to be.
+        </p>
+        <br>
+        <p>
+            Our vision is to create a brand that stands for
+            originality, ambition and the courage to be different.
+            Every detail represents a mindset: never settle for
+            being ordinary.
+        </p>
+        <br>
+        <p>
+            This is only the beginning. Welcome to BRVCE.
+        </p>
+    </div>
+</section>
+
+<section class="statement">
+    <h2>LEAVE YOUR MARK.</h2>
+    <p>BE DIFFERENT. BE ORIGINAL. BE BRVCE.</p>
 </section>
 
 <section class="section" id="collection">
-    <h2 class="section-title">THE FIRST CHAPTER</h2>
+    <h2 class="section-title">THE COLLECTION</h2>
+    <p class="section-subtitle">THE FIRST CHAPTER — BRVCE.</p>
 
     <div class="gallery">
 
@@ -211,32 +378,88 @@ footer {
         </div>
 
     </div>
+
+    <p class="collection-info">
+        Four categories. One identity.
+        The BRVCE journey starts here.
+        More chapters are on the way.
+    </p>
+</section>
+
+<section class="section" id="values">
+    <h2 class="section-title">WHAT WE STAND FOR</h2>
+    <p class="section-subtitle">THE BRVCE MINDSET.</p>
+
+    <div class="values">
+
+        <div class="value-card">
+            <h3>CONFIDENCE</h3>
+            <p>
+                Own your identity. Never be afraid
+                to express who you are.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3>ORIGINALITY</h3>
+            <p>
+                Be yourself. Your individuality
+                is what makes you different.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3>AMBITION</h3>
+            <p>
+                Keep moving forward. Think bigger
+                and work towards your vision.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="statement">
+    <h2>THIS IS YOUR CHAPTER.</h2>
+    <p>MAKE IT COUNT.</p>
 </section>
 
 <section class="section" id="contact">
-    <h2 class="section-title">GET IN TOUCH</h2>
+    <h2 class="section-title">CONNECT WITH BRVCE</h2>
+    <p class="section-subtitle">BE PART OF THE JOURNEY.</p>
 
     <div class="contact">
-        <p>Instagram:
-            <a href="https://www.instagram.com/brvce.official/" target="_blank">
-                @brvce.official
-            </a>
-        </p>
+        <p>Instagram: @brvce.official</p>
+        <p>TikTok: @brvce.official</p>
+        <p>WhatsApp: +264 81 473 6120</p>
 
-        <p>WhatsApp:
-            <a href="https://wa.me/264814736120" target="_blank">
-                Contact BRVCE
-            </a>
-        </p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/brvce.official/"
+               target="_blank">INSTAGRAM</a>
+
+            <a href="https://www.tiktok.com/@brvce.official"
+               target="_blank">TIKTOK</a>
+
+            <a href="https://wa.me/264814736120"
+               target="_blank">WHATSAPP</a>
+        </div>
     </div>
 </section>
 
 <footer>
-    <p>BRVCE — LEAVE YOUR MARK.</p>
-    <p>Founded by @ysl.kxng</p>
+    <div class="footer-logo">BRVCE</div>
+    <p>LEAVE YOUR MARK.</p>
+
+    <p>
+        Founded by
+        <a href="https://www.instagram.com/ysl.kxngston/"
+           target="_blank">@ysl.kxngston</a>
+    </p>
+
     <p>© 2026 BRVCE. All rights reserved.</p>
 </footer>
 
 </body>
 </html>
+
 
