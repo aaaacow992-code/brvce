@@ -8,136 +8,161 @@
 
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      background: #fff;
-      color: #111;
+      background: #080808;
+      color: #fff;
       font-family: Arial, sans-serif;
     }
 
     header {
-      background: #000;
-      color: white;
       text-align: center;
-      padding: 25px 15px;
+      padding: 45px 15px;
+      background: #000;
     }
 
     header h1 {
-      font-size: 42px;
-      letter-spacing: 8px;
+      font-size: 55px;
+      letter-spacing: 12px;
     }
 
     header p {
-      margin-top: 8px;
-      letter-spacing: 4px;
+      color: #aaa;
+      letter-spacing: 5px;
       font-size: 12px;
+      margin-top: 10px;
     }
 
     nav {
-      background: #171717;
+      background: #151515;
+      padding: 18px 10px;
       text-align: center;
-      padding: 15px 8px;
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
     }
 
     nav a {
-      color: white;
+      color: #fff;
       text-decoration: none;
-      margin: 0 10px;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin: 8px 12px;
+      display: inline-block;
     }
 
     .hero {
+      min-height: 350px;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 65px 20px;
-      background: #eee;
+      padding: 50px 20px;
     }
 
     .hero h2 {
-      font-size: 34px;
-      letter-spacing: 3px;
+      font-size: 42px;
+      letter-spacing: 4px;
     }
 
     .hero p {
-      margin-top: 15px;
-      color: #555;
+      color: #aaa;
+      margin-top: 18px;
+      letter-spacing: 2px;
     }
 
     .section {
-      padding: 45px 20px;
+      padding: 70px 20px;
       text-align: center;
     }
 
     .section h2 {
-      font-size: 26px;
-      margin-bottom: 15px;
-      letter-spacing: 3px;
+      font-size: 27px;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
     }
 
     .section p {
-      line-height: 1.7;
-      color: #555;
       max-width: 650px;
-      margin: 0 auto;
+      margin: auto;
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 15px;
     }
 
     .collection {
+      max-width: 950px;
+      margin: 35px auto 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      max-width: 850px;
-      margin: 30px auto 0;
+      gap: 18px;
     }
 
     .collection img {
       width: 100%;
       display: block;
+      background: #191919;
+    }
+
+    .collection-label {
+      margin-top: 12px;
+      color: #ddd;
+      letter-spacing: 2px;
+      font-size: 12px;
     }
 
     .community {
-      background: #111;
-      color: white;
+      background: #151515;
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
     }
 
-    .community p {
-      color: #ccc;
+    .socials {
+      margin-top: 25px;
     }
 
     .socials a {
       display: inline-block;
       color: white;
-      margin: 18px 10px 0;
       text-decoration: none;
+      border: 1px solid #555;
+      padding: 13px 20px;
+      margin: 6px;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     footer {
       background: #000;
-      color: white;
       text-align: center;
-      padding: 25px 15px;
-      font-size: 13px;
-      line-height: 2;
+      padding: 35px 15px;
+      color: #888;
+      font-size: 12px;
+      line-height: 2.2;
     }
 
     footer a {
       color: white;
+      text-decoration: none;
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 550px) {
       header h1 {
-        font-size: 34px;
+        font-size: 42px;
       }
 
-      nav a {
-        display: inline-block;
-        margin: 7px;
+      .hero h2 {
+        font-size: 30px;
       }
 
       .collection {
         grid-template-columns: 1fr;
+        max-width: 400px;
       }
     }
   </style>
@@ -160,34 +185,52 @@
   </nav>
 
   <section class="hero">
-    <h2>WELCOME TO BRVCE</h2>
-    <p>More than clothing. A statement.</p>
+    <h2>BUILT DIFFERENT.</h2>
+    <p>MORE THAN CLOTHING. A STATEMENT.</p>
   </section>
 
   <section class="section">
-    <h2>OUR IDENTITY</h2>
+    <h2>WELCOME TO BRVCE</h2>
     <p>
-      BRVCE represents confidence, individuality and self-expression.
-      We believe that what you wear should say something about who you are.
-      This is more than fashion. This is a mindset.
+      BRVCE is built around confidence, individuality and self-expression.
+      We believe your style should represent who you are.
+      Stand out. Be yourself. Leave your mark.
     </p>
   </section>
 
   <section class="section">
     <h2>THE COLLECTION</h2>
-    <p>Discover the BRVCE collection.</p>
+    <p>Explore the BRVCE collection.</p>
 
     <div class="collection">
-      <img src="Brvce%20women.jpg" alt="BRVCE women's clothing">
-      <img src="Brvce%20man.jpg" alt="BRVCE men's clothing">
-      <img src="Brvce%20girl%20.jpg" alt="BRVCE girls' clothing">
-      <img src="Brvce%20boy%20.jpg" alt="BRVCE boys' clothing">
+      <div>
+        <img src="Brvce%20women.jpg" alt="BRVCE women's clothing">
+        <p class="collection-label">WOMEN</p>
+      </div>
+
+      <div>
+        <img src="Brvce%20man.jpg" alt="BRVCE men's clothing">
+        <p class="collection-label">MEN</p>
+      </div>
+
+      <div>
+        <img src="Brvce%20girl%20.jpg" alt="BRVCE girls' clothing">
+        <p class="collection-label">GIRLS</p>
+      </div>
+
+      <div>
+        <img src="Brvce%20boy%20.jpg" alt="BRVCE boys' clothing">
+        <p class="collection-label">BOYS</p>
+      </div>
     </div>
   </section>
 
   <section class="section community">
-    <h2>JOIN THE MOVEMENT</h2>
-    <p>Follow BRVCE and become part of the movement.</p>
+    <h2>BE PART OF BRVCE</h2>
+    <p>
+      Follow the journey. Discover the collection.
+      Become part of the movement.
+    </p>
 
     <div class="socials">
       <a href="https://www.instagram.com/brvce.official/">INSTAGRAM</a>
@@ -198,14 +241,13 @@
 
   <footer>
     <p>BRVCE — LEAVE YOUR MARK.</p>
-    <p>Founded by <a href="https://www.instagram.com/ysl.kxngston/">@ysl.kxngston</a></p>
-    <p>© 2026 BRVCE. All rights reserved.</p>
+    <p>Founded by
+      <a href="https://www.instagram.com/ysl.kxngston/">
+        @ysl.kxngston
+      </a>
+    </p>
+    <p>© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
   </footer>
 
 </body>
 </html>
-
-
-
-
-
