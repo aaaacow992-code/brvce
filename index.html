@@ -3,1522 +3,1203 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="BRVCE — Independent luxury fashion. Built Different.">
 <title>BRVCE — Built Different</title>
+<meta name="description" content="BRVCE — Independent fashion. Built different.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --black:#080808;
-  --panel:#111;
-  --white:#f4f2ed;
-  --grey:#929292;
-  --line:#292929;
-  --red:#ff3030;
+  --bg: #080808;
+  --panel: #111;
+  --panel2: #171717;
+  --white: #f5f5f0;
+  --muted: #929292;
+  --line: rgba(255,255,255,.13);
+  --accent: #c7b99b;
+  --ease: cubic-bezier(.2,.75,.25,1);
 }
-
-* {margin:0;padding:0;box-sizing:border-box}
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:30px;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  background:var(--black);
-  color:var(--white);
-  font-family:Inter,sans-serif;
-  letter-spacing:2px;
-  overflow-x:hidden;
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+body.locked { overflow: hidden; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--accent); color: #080808; }
+
+/* INTRO */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #080808;
+  display: grid;
+  place-items: center;
+  animation: introExit 1s 1.4s forwards;
+  pointer-events: none;
+}
+.intro span {
+  font-size: clamp(2rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: .35em;
+  padding-left: .35em;
+  animation: introText 1.1s ease forwards;
+}
+@keyframes introText {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: .6em; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: .35em; }
+}
+@keyframes introExit {
+  to { opacity: 0; visibility: hidden; }
 }
 
-body,button,input,select,textarea {font-family:Inter,sans-serif}
-img {width:100%;display:block}
-a {color:inherit;text-decoration:none}
-button {cursor:pointer}
-:focus-visible {outline:3px solid white;outline-offset:5px}
-
-.topline {
-  padding:10px 5%;
-  text-align:center;
-  color:#aaa;
-  border-bottom:1px solid var(--line);
-  font-size:9px;
-  letter-spacing:4px;
-}
-
+/* NAVIGATION */
 header {
-  min-height:85px;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
-  border-bottom:1px solid var(--line);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,8,8,.86);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(16px);
 }
-
 .logo {
-  font-size:30px;
-  font-weight:900;
-  letter-spacing:14px;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: .25em;
+}
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a, .bag-trigger {
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #c3c3c3;
+  transition: color .3s;
+}
+.nav-links a:hover, .bag-trigger:hover { color: white; }
+.bag-trigger {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  cursor: pointer;
+}
+.bag-count { color: var(--accent); margin-left: 5px; }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  cursor: pointer;
 }
 
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  gap:18px 30px;
+/* GENERAL */
+section { padding: 110px 8%; }
+.section-label {
+  color: var(--accent);
+  font-size: .66rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
-
-nav a {
-  color:var(--grey);
-  font-size:9px;
-  letter-spacing:3px;
-  transition:.3s;
-}
-
-nav a:hover {color:white}
-
-.bag-link {
-  border:1px solid #555;
-  padding:12px 15px;
-  color:white;
-}
-
-.bag-count {color:white;font-weight:800}
-
-.hero {
-  min-height:min(750px,90vh);
-  padding:120px 8%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  border-bottom:1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 80% 50%,#1b1b1b 0%,transparent 55%),
-    #080808;
-}
-
-.eyebrow,.section-label {
-  color:var(--grey);
-  font-size:10px;
-  letter-spacing:7px;
-  line-height:2;
-  margin-bottom:30px;
-}
-
-.hero h1 {
-  font-size:clamp(65px,14vw,175px);
-  line-height:.98;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.hero h1 span {color:#555}
-
-.hero-description {
-  max-width:470px;
-  margin-top:35px;
-  color:var(--grey);
-  font-size:12px;
-  line-height:2.2;
-}
-
-.hero-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:35px;
-}
-
-.outline-button,.solid-button {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  min-height:50px;
-  padding:16px 22px;
-  font-size:9px;
-  letter-spacing:4px;
-  border:1px solid #777;
-  transition:.3s;
-}
-
-.outline-button:hover {background:white;color:black}
-.solid-button {background:white;color:black;border-color:white}
-.solid-button:hover {background:#bbb}
-
-section {
-  padding:100px 8%;
-  border-bottom:1px solid var(--line);
-}
-
 .section-title {
-  font-size:clamp(38px,7vw,90px);
-  line-height:1.08;
-  font-weight:900;
-  letter-spacing:2px;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .98;
+  margin: 0;
+}
+.section-description {
+  color: var(--muted);
+  max-width: 510px;
+  line-height: 1.9;
+  font-size: .9rem;
+}
+.line { height: 1px; background: var(--line); }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  padding: 150px 8% 75px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(145,130,105,.13), transparent 42%),
+    linear-gradient(120deg,#080808 45%,#101010);
+}
+.hero::after {
+  content: "BRVCE";
+  position: absolute;
+  right: -4%;
+  bottom: -13%;
+  font-size: clamp(10rem, 30vw, 30rem);
+  font-weight: 900;
+  letter-spacing: -.12em;
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.hero-kicker {
+  color: var(--accent);
+  font-size: .7rem;
+  letter-spacing: .32em;
+  animation: rise .9s .15s both;
+}
+.hero h1 {
+  font-size: clamp(4rem, 13vw, 11rem);
+  line-height: .82;
+  letter-spacing: -.1em;
+  font-weight: 900;
+  margin: 30px 0;
+  position: relative;
+  z-index: 1;
+  animation: rise 1s .3s both;
+}
+.hero h1 span { display: block; color: transparent; -webkit-text-stroke: 1px #eee; }
+.hero-copy {
+  max-width: 400px;
+  color: #aaa;
+  line-height: 1.8;
+  font-size: .88rem;
+  animation: rise 1s .5s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  animation: rise 1s .65s both;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 23px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: #080808;
+  font-size: .67rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .3s, color .3s, transform .3s, border-color .3s;
+}
+.button:hover { transform: translateY(-4px); background: transparent; color: white; }
+.button-outline { background: transparent; color: white; border-color: var(--line); }
+.button-outline:hover { background: white; color: #080808; }
+.hero-bottom {
+  position: absolute;
+  bottom: 32px;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
-.section-copy {
-  max-width:650px;
-  margin-top:28px;
-  color:var(--grey);
-  font-size:12px;
-  line-height:2.2;
+/* REVEAL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
 }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* VISION */
+.vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  align-items: end;
+}
+.vision-statement {
+  font-size: clamp(1.7rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.06em;
+}
+.vision-statement span { color: var(--accent); }
 
 /* COLLECTION */
-
-.collection-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:65px 35px;
-  margin-top:65px;
+.collection-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 45px;
 }
-
-.product-card {min-width:0}
-
-.product-image-wrap {
-  overflow:hidden;
-  background:#151515;
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 55px 22px;
 }
-
 .product-image {
-  aspect-ratio:4/5;
-  object-fit:cover;
-  filter:grayscale(15%);
-  transition:.6s;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #171717;
+  overflow: hidden;
+  cursor: zoom-in;
 }
-
-.product-card:hover .product-image {
-  transform:scale(1.025);
-  filter:grayscale(0%);
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease), filter .7s;
 }
-
-.product-info {padding-top:22px}
-
-.product-name {
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:5px;
+.product-card:hover .product-image img { transform: scale(1.055); filter: brightness(.83); }
+.product-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-size: .65rem;
+  letter-spacing: .18em;
+  color: white;
+  background: rgba(0,0,0,.5);
+  padding: 8px 10px;
 }
-
-.product-description {
-  max-width:440px;
-  color:var(--grey);
-  font-size:11px;
-  line-height:2;
-  letter-spacing:1px;
-  margin-top:14px;
+.zoom-hint {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  font-size: .6rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .3s;
 }
-
-.product-details {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:18px 0;
-  margin-top:20px;
+.product-card:hover .zoom-hint { opacity: 1; }
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0 8px;
 }
-
-.detail-label {
-  display:block;
-  color:#777;
-  font-size:8px;
-  letter-spacing:3px;
-  margin-bottom:8px;
-}
-
-.detail-value {
-  font-size:10px;
-  line-height:1.8;
-}
-
-.product-price {
-  margin-top:18px;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-}
-
-.price-note {
-  margin-top:8px;
-  color:var(--grey);
-  font-size:9px;
-}
-
-.product-buttons {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:20px;
-}
-
-.product-buttons button {
-  min-height:48px;
-  padding:12px 8px;
-  font-size:8px;
-  letter-spacing:2px;
-  font-weight:700;
-}
-
-.add-button {
-  background:transparent;
-  color:white;
-  border:1px solid #777;
-}
-
-.request-button {
-  background:white;
-  color:black;
-  border:1px solid white;
-}
-
-.add-button:hover {background:#222}
-.request-button:hover {background:#bbb}
+.product-name { font-size: 1rem; font-weight: 700; letter-spacing: .08em; }
+.product-price { font-size: .65rem; color: var(--muted); letter-spacing: .1em; text-align: right; }
+.product-description { color: var(--muted); font-size: .78rem; line-height: 1.7; max-width: 420px; }
+.product-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 17px; }
+.product-actions .button { min-height: 41px; padding: 0 14px; font-size: .58rem; }
 
 /* LOOKBOOK */
-
+.lookbook { background: #101010; }
+.lookbook-head { margin-bottom: 45px; }
 .lookbook-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  margin-top:55px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
+  align-items: start;
 }
-
-.lookbook-item {
-  position:relative;
-  overflow:hidden;
-  background:#151515;
+.lookbook-column { display: grid; gap: 18px; }
+.lookbook-image { overflow: hidden; background: #191919; }
+.lookbook-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
 }
-
-.lookbook-item img {
-  aspect-ratio:3/4;
-  object-fit:cover;
-  transition:.5s;
-}
-
-.lookbook-item:hover img {transform:scale(1.04)}
-
+.lookbook-image:hover img { transform: scale(1.045); }
+.lookbook-image.tall { aspect-ratio: 4 / 5; }
+.lookbook-image.wide { aspect-ratio: 5 / 3; }
 .lookbook-caption {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:25px 12px 15px;
-  background:linear-gradient(transparent,rgba(0,0,0,.9));
-  font-size:9px;
-  letter-spacing:3px;
+  color: #999;
+  font-size: .62rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding-top: 12px;
 }
 
-/* COUNTDOWN */
-
-.countdown-panel {
-  margin-top:45px;
-  padding:45px 25px;
-  border:1px solid var(--line);
-  text-align:center;
+/* RELEASE */
+.release-panel {
+  border: 1px solid var(--line);
+  padding: clamp(30px, 7vw, 85px);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg,#151515,#0b0b0b);
 }
-
-.countdown-label {
-  color:var(--grey);
-  font-size:9px;
-  letter-spacing:5px;
+.release-panel::after {
+  content: "01";
+  position: absolute;
+  right: 3%;
+  bottom: -30%;
+  font-size: clamp(10rem, 25vw, 23rem);
+  font-weight: 900;
+  color: rgba(255,255,255,.025);
 }
-
-.countdown-status {
-  margin-top:22px;
-  font-size:clamp(25px,5vw,45px);
-  font-weight:800;
-  letter-spacing:5px;
+.release-status {
+  display: inline-block;
+  color: var(--accent);
+  border: 1px solid rgba(199,185,155,.4);
+  padding: 10px 13px;
+  font-size: .62rem;
+  letter-spacing: .2em;
+  margin: 25px 0;
 }
-
-.countdown-units {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:25px;
-  margin-top:30px;
-}
-
-.countdown-unit strong {
-  display:block;
-  font-size:32px;
-  margin-bottom:8px;
-}
-
-.countdown-unit span {
-  color:var(--grey);
-  font-size:8px;
-  letter-spacing:3px;
-}
-
-/* EDITORIAL */
-
-.editorial-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:55px 35px;
-  margin-top:60px;
-}
-
-.editorial-item h3 {
-  font-size:17px;
-  letter-spacing:6px;
-  margin-bottom:18px;
-}
-
-.editorial-item p {
-  color:var(--grey);
-  font-size:12px;
-  line-height:2.2;
-  max-width:450px;
-}
+.release-panel p { color: var(--muted); max-width: 470px; line-height: 1.8; }
 
 /* REVIEWS */
-
-.review-empty {
-  margin-top:40px;
-  padding:40px 25px;
-  border:1px solid var(--line);
-  text-align:center;
+.reviews-box {
+  border: 1px solid var(--line);
+  padding: 55px 25px;
+  text-align: center;
 }
-
-.review-empty h3 {
-  font-size:16px;
-  letter-spacing:4px;
-}
-
-.review-empty p {
-  margin-top:15px;
-  color:var(--grey);
-  font-size:11px;
-  line-height:2;
-}
+.reviews-mark { font-size: 2.5rem; color: var(--accent); margin-bottom: 15px; }
+.reviews-box p { color: var(--muted); font-size: .82rem; line-height: 1.8; }
 
 /* NEWSLETTER */
-
-.newsletter-box {
-  margin-top:40px;
-  max-width:650px;
-  padding:35px;
-  background:#111;
-  border:1px solid #333;
+.newsletter {
+  background: #e8e5dd;
+  color: #111;
 }
-
-.newsletter-box p {
-  color:var(--grey);
-  font-size:11px;
-  line-height:2;
-  margin-bottom:20px;
-}
-
+.newsletter .section-label { color: #756b58; }
+.newsletter .section-description { color: #5e5e5e; }
 .newsletter-form {
-  display:flex;
-  gap:10px;
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 30px;
 }
-
 .newsletter-form input {
-  flex:1;
-  min-width:0;
-  min-height:50px;
-  padding:14px;
-  background:#080808;
-  color:white;
-  border:1px solid #444;
-  font-size:11px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,.3);
+  color: #111;
+  padding: 15px;
+  outline: none;
 }
+.newsletter-form input:focus { border-color: #111; }
+.newsletter-form .button { background: #111; color: white; border-color: #111; }
+.newsletter-form .button:hover { background: transparent; color: #111; }
+.form-message { font-size: .78rem; margin-top: 14px; min-height: 20px; }
 
-.newsletter-form button {
-  min-height:50px;
-  padding:12px 18px;
-  background:white;
-  color:black;
-  border:0;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:2px;
+/* IDENTITY + TEAM */
+.identity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
 }
-
-.newsletter-message {
-  display:none;
-  margin-top:15px;
-  font-size:11px;
-  line-height:1.8;
+.identity-card {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
 }
+.identity-card h3 { font-size: 1.1rem; letter-spacing: .12em; }
+.identity-card p { color: var(--muted); line-height: 1.8; font-size: .85rem; }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 35px; }
+.team-card { border-top: 1px solid var(--line); padding-top: 22px; }
+.team-card h3 { letter-spacing: .1em; font-size: .95rem; }
+.team-card a { color: var(--accent); font-size: .75rem; letter-spacing: .12em; }
 
-.newsletter-message.success {display:block;color:#b8e6b8}
-.newsletter-message.error {display:block;color:#ff9999}
-
-/* SOCIALS AND TEAM */
-
-.social-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:30px;
+/* CONTACT + FOOTER */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
 }
-
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
 .social-links a {
-  padding:16px 20px;
-  border:1px solid #444;
-  font-size:9px;
-  letter-spacing:3px;
-  transition:.3s;
+  border: 1px solid var(--line);
+  padding: 13px 16px;
+  font-size: .65rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+.social-links a:hover { background: white; color: #080808; }
+footer { padding: 35px 8%; border-top: 1px solid var(--line); }
+.footer-top { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+.footer-logo { font-size: 1.7rem; font-weight: 900; letter-spacing: .25em; }
+.footer-credit { color: #888; font-size: .65rem; letter-spacing: .12em; line-height: 2; }
+.footer-bottom {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #777;
+  font-size: .62rem;
+  letter-spacing: .1em;
 }
 
-.social-links a:hover {background:white;color:black}
-
-.people-links {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-  margin-top:40px;
+/* BAG DRAWER */
+.drawer-backdrop, .modal-backdrop, .lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s, visibility .35s;
 }
-
-.person {
-  padding:30px;
-  border:1px solid var(--line);
+.drawer-backdrop.open, .modal-backdrop.open, .lightbox-backdrop.open {
+  opacity: 1;
+  visibility: visible;
 }
-
-.person small {
-  color:var(--grey);
-  font-size:9px;
-  letter-spacing:6px;
+.bag-drawer {
+  position: fixed;
+  z-index: 201;
+  top: 0;
+  right: 0;
+  width: min(440px, 100%);
+  height: 100%;
+  background: #101010;
+  border-left: 1px solid var(--line);
+  padding: 30px;
+  transform: translateX(105%);
+  transition: transform .45s var(--ease);
+  overflow-y: auto;
 }
-
-.person h3 {
-  margin-top:18px;
-  font-size:16px;
-  letter-spacing:4px;
+.bag-drawer.open { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { letter-spacing: .12em; font-size: 1rem; }
+.close-button {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  cursor: pointer;
 }
-
-.person a {
-  display:inline-block;
-  margin-top:20px;
-  color:var(--grey);
-  font-size:10px;
-  letter-spacing:3px;
-}
-
-/* FOOTER */
-
-footer {
-  padding:65px 8%;
-  text-align:center;
-}
-
-.footer-logo {
-  font-size:42px;
-  font-weight:900;
-  letter-spacing:15px;
-}
-
-.footer-credit {
-  margin-top:25px;
-  color:var(--grey);
-  font-size:9px;
-  letter-spacing:4px;
-  line-height:3;
-}
-
-.copyright {
-  margin-top:25px;
-  color:#666;
-  font-size:9px;
-  letter-spacing:3px;
-}
-
-/* MODALS */
-
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  background:rgba(0,0,0,.94);
-  justify-content:center;
-  align-items:center;
-  padding:15px;
-  overflow-y:auto;
-}
-
-.modal.active {display:flex}
-
-.modal-content {
-  position:relative;
-  width:100%;
-  max-width:550px;
-  max-height:90vh;
-  max-height:90dvh;
-  overflow-y:auto;
-  background:#111;
-  border:1px solid #444;
-  padding:38px 27px;
-  margin:auto;
-}
-
-.close-modal {
-  position:absolute;
-  top:10px;
-  right:15px;
-  background:none;
-  border:0;
-  color:white;
-  font-size:28px;
-}
-
-.modal-content h2 {
-  font-size:30px;
-  letter-spacing:7px;
-  margin-bottom:12px;
-}
-
-.modal-intro {
-  color:var(--grey);
-  font-size:10px;
-  line-height:2;
-  margin-bottom:25px;
-}
-
+.bag-items { margin: 30px 0; }
 .bag-item {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:15px 0;
-  border-bottom:1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
 }
-
-.bag-item strong {
-  font-size:10px;
-  letter-spacing:2px;
+.bag-item strong { font-size: .8rem; letter-spacing: .08em; }
+.bag-item small { display: block; color: var(--muted); margin-top: 8px; }
+.quantity-controls { display: flex; align-items: center; gap: 9px; margin-top: 10px; }
+.quantity-controls button, .remove-item {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  cursor: pointer;
 }
+.remove-item { color: #c99b9b; font-size: .65rem; }
+.empty-bag { color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.bag-note { color: var(--muted); font-size: .7rem; line-height: 1.7; margin: 20px 0; }
 
-.remove-item {
-  background:none;
-  color:#ff7777;
-  border:0;
-  font-size:9px;
-  letter-spacing:2px;
-  padding:10px;
+/* ORDER MODAL */
+.modal-backdrop { z-index: 300; display: grid; place-items: center; padding: 15px; overflow-y: auto; }
+.order-modal {
+  width: min(620px, 100%);
+  max-height: 92svh;
+  overflow-y: auto;
+  background: #111;
+  border: 1px solid var(--line);
+  padding: clamp(22px, 5vw, 42px);
+  transform: translateY(25px) scale(.98);
+  transition: transform .35s var(--ease);
 }
-
-.bag-empty {
-  padding:20px;
-  color:var(--grey);
-  font-size:11px;
-  line-height:2;
-  border:1px solid var(--line);
-}
-
-.form-field {margin-bottom:17px}
-
-.form-field label {
-  display:block;
-  color:#bbb;
-  font-size:9px;
-  letter-spacing:4px;
-  margin-bottom:11px;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width:100%;
-  min-height:48px;
-  padding:14px;
-  background:#080808;
-  color:white;
-  border:1px solid #393939;
-  border-radius:0;
-  font-size:12px;
-  letter-spacing:1px;
-}
-
-.form-field textarea {
-  min-height:90px;
-  resize:vertical;
-}
-
-.field-note {
-  margin-top:8px;
-  color:#777;
-  font-size:9px;
-  line-height:1.8;
-}
-
+.modal-backdrop.open .order-modal { transform: translateY(0) scale(1); }
+.modal-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.modal-head h2 { font-size: 1.6rem; letter-spacing: -.05em; margin: 0; }
 .stock-warning {
-  padding:20px;
-  margin:20px 0;
-  background:rgba(255,35,35,.08);
-  border:1px solid var(--red);
-  border-left:4px solid var(--red);
-  color:#ff8585;
+  margin: 22px 0;
+  padding: 14px;
+  border-left: 2px solid #c77c68;
+  background: rgba(199,124,104,.08);
+  color: #d6a99c;
+  font-size: .73rem;
+  line-height: 1.7;
 }
-
-.stock-warning strong {
-  display:block;
-  margin-bottom:10px;
-  color:#ff3838;
-  font-size:10px;
-  letter-spacing:3px;
+.order-form { display: grid; gap: 15px; }
+.order-form label { display: grid; gap: 8px; color: #bbb; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+.order-form input, .order-form select, .order-form textarea {
+  width: 100%;
+  background: #191919;
+  border: 1px solid var(--line);
+  color: white;
+  padding: 14px;
+  outline: none;
+  border-radius: 0;
 }
+.order-form input:focus, .order-form select:focus, .order-form textarea:focus { border-color: #aaa; }
+.order-form textarea { min-height: 85px; resize: vertical; }
+.order-form .button { width: 100%; }
+.order-form small { color: #888; font-size: .68rem; line-height: 1.6; }
+.order-status { color: var(--accent); font-size: .78rem; line-height: 1.6; }
 
-.stock-warning p {
-  font-size:10px;
-  line-height:1.9;
-  letter-spacing:1px;
+/* IMAGE LIGHTBOX */
+.lightbox-backdrop {
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: 25px;
 }
-
-.submit-button {
-  width:100%;
-  min-height:52px;
-  margin-top:10px;
-  padding:16px;
-  background:white;
-  color:black;
-  border:0;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:4px;
-}
-
-.submit-button:disabled {opacity:.5;cursor:wait}
-
-.form-message {
-  display:none;
-  margin-top:17px;
-  font-size:11px;
-  line-height:1.9;
-}
-
-.form-message.success {display:block;color:#b8e6b8}
-.form-message.error {display:block;color:#ff9999}
+.lightbox-content { position: relative; max-width: 900px; width: 100%; }
+.lightbox-content img { max-height: 85svh; width: 100%; object-fit: contain; }
+.lightbox-close { position: absolute; top: -45px; right: 0; }
 
 /* MUSIC PLAYER */
-
 .music-player {
-  position:fixed;
-  right:15px;
-  bottom:15px;
-  z-index:900;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px 15px;
-  background:#151515;
-  border:1px solid #444;
+  position: fixed;
+  z-index: 90;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(15,15,15,.92);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
-
 .music-player button {
-  min-width:30px;
-  min-height:30px;
-  background:none;
-  border:0;
-  color:white;
-  font-size:17px;
+  background: none;
+  border: 1px solid var(--line);
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
 }
+.music-label { font-size: .58rem; letter-spacing: .13em; color: #aaa; }
 
-.music-player span {
-  color:#aaa;
-  font-size:9px;
-  letter-spacing:3px;
-}
-
-/* TABLETS */
-
-@media(min-width:701px) and (max-width:1100px) {
-  header {padding-left:5%;padding-right:5%}
-  nav {gap:15px}
-  .lookbook-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-/* PHONES */
-
-@media(max-width:700px) {
-  header {
-    flex-direction:column;
-    padding:22px 5%;
-    gap:20px;
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  header { height: 68px; padding: 0 5%; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #0b0b0b;
+    padding: 25px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
   }
-
-  .logo {font-size:25px;letter-spacing:11px}
-
-  nav {
-    justify-content:center;
-    gap:15px 17px;
-  }
-
-  nav a {font-size:8px;letter-spacing:2px}
-
-  .hero {min-height:570px;padding:85px 7%}
-  .hero h1 {font-size:clamp(55px,13vw,90px)}
-  .eyebrow,.section-label {font-size:9px;letter-spacing:5px}
-
-  section {padding:75px 7%}
-  .section-title {font-size:clamp(35px,9vw,62px)}
-  .section-copy {font-size:11px}
-
-  .collection-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:40px 14px;
-  }
-
-  .product-name {font-size:11px;letter-spacing:2px}
-  .product-description {font-size:10px}
-  .product-details {grid-template-columns:1fr;gap:12px}
-  .product-buttons {grid-template-columns:1fr}
-  .product-buttons button {font-size:8px}
-
-  .lookbook-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .editorial-grid {grid-template-columns:1fr;gap:35px}
-  .people-links {grid-template-columns:1fr}
-
-  .newsletter-box {padding:23px}
-  .newsletter-form {flex-direction:column}
-  .newsletter-form button {width:100%}
-
-  .footer-logo {font-size:35px;letter-spacing:12px}
-  .music-player {right:8px;bottom:8px}
+  .nav-links.open { display: flex; }
+  section { padding: 80px 6%; }
+  .hero { padding: 130px 6% 90px; }
+  .hero-bottom { left: 6%; right: 6%; }
+  .vision-grid, .identity-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .collection-head { align-items: start; flex-direction: column; }
+  .product-grid { gap: 35px 12px; }
+  .product-info { flex-direction: column; gap: 7px; }
+  .product-price { text-align: left; }
+  .lookbook-grid { grid-template-columns: 1fr; }
+  .lookbook-column { grid-template-columns: 1fr 1fr; }
+  .team-grid { gap: 18px; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form .button { min-height: 48px; }
+  .footer-bottom { flex-direction: column; }
 }
-
-/* SMALL PHONES */
-
-@media(max-width:380px) {
-  .collection-grid {grid-template-columns:1fr}
-  .product-details {grid-template-columns:1fr 1fr}
-  .lookbook-grid {gap:8px}
-  .modal-content {padding:35px 18px}
+@media (max-width: 430px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .product-info { flex-direction: row; }
+  .product-price { text-align: right; }
+  .team-grid { grid-template-columns: 1fr; }
+  .music-player { bottom: 10px; right: 10px; }
 }
-
-/* LARGE SCREENS */
-
-@media(min-width:1500px) {
-  header {padding:30px 9%;min-height:110px}
-  .logo {font-size:40px}
-  nav a {font-size:12px}
-  .hero {min-height:850px;padding-left:10%;padding-right:10%}
-  .hero h1 {font-size:clamp(150px,12vw,230px)}
-  section {padding:140px 10%}
-  .collection-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:35px}
-  .lookbook-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .product-name {font-size:15px}
-  .product-description {font-size:13px}
-  .product-buttons button {font-size:10px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {scroll-behavior:auto}
-  *,*::before,*::after {
-    transition-duration:.01ms!important;
-    animation-duration:.01ms!important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
-
-<div class="topline">BRVCE — INDEPENDENT FASHION — BUILT DIFFERENT</div>
+<div class="intro" aria-hidden="true"><span>BRVCE</span></div>
 
 <header>
-  <a href="#" class="logo">BRVCE</a>
-
-  <nav>
-    <a href="#vision">VISION</a>
-    <a href="#collection">COLLECTION</a>
-    <a href="#lookbook">LOOKBOOK</a>
-    <a href="#identity">IDENTITY</a>
-    <a href="#contact">CONTACT</a>
-    <a href="#" class="bag-link" onclick="openBag();return false">
-      BAG (<span class="bag-count" id="bagCount">0</span>)
-    </a>
+  <a class="logo" href="#home">BRVCE</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">MENU</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#vision">Vision</a>
+    <a href="#collection">Collection</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#identity">Identity</a>
+    <a href="#contact">Contact</a>
+    <button class="bag-trigger" id="openBag">BAG <span class="bag-count" id="bagCount">0</span></button>
   </nav>
 </header>
 
 <main>
+  <section class="hero" id="home">
+    <div class="hero-kicker">INDEPENDENT FASHION / EST. BRVCE</div>
+    <h1>BUILT <span>DIFFERENT.</span></h1>
+    <p class="hero-copy">Not made to follow. Created for individuality, expression and those who choose their own direction.</p>
+    <div class="hero-actions">
+      <a class="button" href="#collection">Explore collection</a>
+      <a class="button button-outline" href="#vision">Discover BRVCE</a>
+    </div>
+    <div class="hero-bottom">
+      <span>BRVCE OFFICIAL</span>
+      <span>INDEPENDENT BY DESIGN</span>
+    </div>
+  </section>
 
-<!-- HERO -->
-
-<div class="hero">
-  <p class="eyebrow">INDEPENDENT FASHION / EST. BRVCE</p>
-  <h1>BUILT<br><span>DIFFERENT.</span></h1>
-
-  <p class="hero-description">
-    Not made to fit in. Not made to follow.
-    BRVCE is an expression of identity, individuality
-    and a different way of seeing the world.
-  </p>
-
-  <div class="hero-actions">
-    <a href="#collection" class="outline-button">EXPLORE COLLECTION</a>
-    <a href="#lookbook" class="solid-button">VIEW LOOKBOOK</a>
-  </div>
-</div>
-
-<!-- VISION -->
-
-<section id="vision">
-  <p class="section-label">01 / THE VISION</p>
-  <h2 class="section-title">MORE THAN<br>JUST CLOTHING.</h2>
-  <p class="section-copy">
-    BRVCE represents a mindset. A space where individuality
-    meets design and expression has no boundaries.
-    We believe clothing should say something without
-    needing an explanation.
-  </p>
-</section>
-
-<!-- COLLECTION -->
-
-<section id="collection">
-  <p class="section-label">02 / THE COLLECTION</p>
-  <h2 class="section-title">THE BRVCE<br>ARCHIVE.</h2>
-  <p class="section-copy">
-    Four expressions of the BRVCE identity.
-    Explore the pieces and add your selection to your bag.
-  </p>
-
-  <div class="collection-grid">
-
-    <article class="product-card">
-      <div class="product-image-wrap">
-        <img class="product-image"
-          src="Brvce%20women.jpg"
-          alt="BRVCE Shadow Theory"
-          loading="lazy">
+  <section id="vision">
+    <div class="vision-grid">
+      <div class="reveal">
+        <div class="section-label">01 / Our vision</div>
+        <h2 class="section-title">MORE THAN<br>JUST CLOTHING.</h2>
       </div>
-
-      <div class="product-info">
-        <h3 class="product-name">SHADOW THEORY</h3>
-        <p class="product-description">
-          A statement in understated expression.
-          Shadow Theory brings a distinctive presence
-          to the BRVCE collection.
-        </p>
-
-        <div class="product-details">
-          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
-          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
-        </div>
-
-        <p class="product-price">PRICE COMING SOON</p>
-        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
-
-        <div class="product-buttons">
-          <button class="add-button" onclick="addToBag('SHADOW THEORY')">ADD TO BAG</button>
-          <button class="request-button" onclick="requestProduct('SHADOW THEORY')">REQUEST NOW</button>
-        </div>
+      <div class="reveal">
+        <p class="vision-statement">A different perspective. A different standard. <span>A different identity.</span></p>
+        <p class="section-description">BRVCE is built around the idea that personal style should be an expression of individuality. We create with intention, keeping the focus on identity, confidence and originality.</p>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="product-card">
-      <div class="product-image-wrap">
-        <img class="product-image"
-          src="Brvce%20man.jpg"
-          alt="BRVCE Outcast"
-          loading="lazy">
+  <div class="line"></div>
+
+  <section id="collection">
+    <div class="collection-head reveal">
+      <div>
+        <div class="section-label">02 / The collection</div>
+        <h2 class="section-title">SELECTED PIECES.</h2>
       </div>
+      <p class="section-description">Explore the BRVCE collection. Select a piece to view its image or add it to your bag.</p>
+    </div>
 
-      <div class="product-info">
-        <h3 class="product-name">OUTCAST</h3>
-        <p class="product-description">
-          Created around individuality and independence.
-          Outcast represents a direction that refuses
-          to follow the expected.
-        </p>
-
-        <div class="product-details">
-          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
-          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
+    <div class="product-grid">
+      <article class="product-card reveal">
+        <div class="product-image" data-image="Brvce%20women.jpg" data-title="SHADOW THEORY">
+          <img src="Brvce%20women.jpg" alt="BRVCE Shadow Theory collection piece" loading="lazy">
+          <span class="product-number">01 / 04</span><span class="zoom-hint">VIEW IMAGE ↗</span>
         </div>
-
-        <p class="product-price">PRICE COMING SOON</p>
-        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
-
-        <div class="product-buttons">
-          <button class="add-button" onclick="addToBag('OUTCAST')">ADD TO BAG</button>
-          <button class="request-button" onclick="requestProduct('OUTCAST')">REQUEST NOW</button>
+        <div class="product-info"><span class="product-name">SHADOW THEORY</span><span class="product-price">PRICE COMING SOON</span></div>
+        <p class="product-description">A statement in understated expression. Shadow Theory brings a distinctive presence to the BRVCE collection.</p>
+        <div class="product-actions">
+          <button class="button add-button" data-product="SHADOW THEORY">ADD TO BAG</button>
+          <button class="button button-outline request-button" data-product="SHADOW THEORY">REQUEST THIS PIECE</button>
         </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image" data-image="Brvce%20man.jpg" data-title="OUTCAST">
+          <img src="Brvce%20man.jpg" alt="BRVCE Outcast collection piece" loading="lazy">
+          <span class="product-number">02 / 04</span><span class="zoom-hint">VIEW IMAGE ↗</span>
+        </div>
+        <div class="product-info"><span class="product-name">OUTCAST</span><span class="product-price">PRICE COMING SOON</span></div>
+        <p class="product-description">Created around individuality and independence. Outcast represents a direction that refuses to follow the expected.</p>
+        <div class="product-actions">
+          <button class="button add-button" data-product="OUTCAST">ADD TO BAG</button>
+          <button class="button button-outline request-button" data-product="OUTCAST">REQUEST THIS PIECE</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image" data-image="Brvce%20girl%20.jpg" data-title="ECLIPSE">
+          <img src="Brvce%20girl%20.jpg" alt="BRVCE Eclipse collection piece" loading="lazy">
+          <span class="product-number">03 / 04</span><span class="zoom-hint">VIEW IMAGE ↗</span>
+        </div>
+        <div class="product-info"><span class="product-name">ECLIPSE</span><span class="product-price">PRICE COMING SOON</span></div>
+        <p class="product-description">A refined expression with its own identity. Eclipse brings a different perspective to the BRVCE archive.</p>
+        <div class="product-actions">
+          <button class="button add-button" data-product="ECLIPSE">ADD TO BAG</button>
+          <button class="button button-outline request-button" data-product="ECLIPSE">REQUEST THIS PIECE</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image" data-image="Brvce%20boy%20.jpg" data-title="MAISON NOIR">
+          <img src="Brvce%20boy%20.jpg" alt="BRVCE Maison Noir collection piece" loading="lazy">
+          <span class="product-number">04 / 04</span><span class="zoom-hint">VIEW IMAGE ↗</span>
+        </div>
+        <div class="product-info"><span class="product-name">MAISON NOIR</span><span class="product-price">PRICE COMING SOON</span></div>
+        <p class="product-description">A distinct addition to the collection. Maison Noir reflects the BRVCE approach to modern independent fashion.</p>
+        <div class="product-actions">
+          <button class="button add-button" data-product="MAISON NOIR">ADD TO BAG</button>
+          <button class="button button-outline request-button" data-product="MAISON NOIR">REQUEST THIS PIECE</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lookbook" id="lookbook">
+    <div class="lookbook-head reveal">
+      <div class="section-label">03 / Visual archive</div>
+      <h2 class="section-title">THE LOOKBOOK.</h2>
+      <p class="section-description">A visual expression of the BRVCE identity. More editorial imagery can be added as the collection develops.</p>
+    </div>
+    <div class="lookbook-grid">
+      <div class="reveal">
+        <div class="lookbook-image tall"><img src="Brvce%20women.jpg" alt="BRVCE lookbook editorial image" loading="lazy"></div>
+        <div class="lookbook-caption">BRVCE / VISUAL ARCHIVE 001</div>
       </div>
-    </article>
-
-    <article class="product-card">
-      <div class="product-image-wrap">
-        <img class="product-image"
-          src="Brvce%20girl%20.jpg"
-          alt="BRVCE Eclipse"
-          loading="lazy">
-      </div>
-
-      <div class="product-info">
-        <h3 class="product-name">ECLIPSE</h3>
-        <p class="product-description">
-          A refined expression with its own identity.
-          Eclipse brings a different perspective
-          to the BRVCE archive.
-        </p>
-
-        <div class="product-details">
-          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
-          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
+      <div class="lookbook-column">
+        <div class="reveal">
+          <div class="lookbook-image wide"><img src="Brvce%20man.jpg" alt="BRVCE lookbook editorial image" loading="lazy"></div>
+          <div class="lookbook-caption">BRVCE / VISUAL ARCHIVE 002</div>
         </div>
-
-        <p class="product-price">PRICE COMING SOON</p>
-        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
-
-        <div class="product-buttons">
-          <button class="add-button" onclick="addToBag('ECLIPSE')">ADD TO BAG</button>
-          <button class="request-button" onclick="requestProduct('ECLIPSE')">REQUEST NOW</button>
+        <div class="reveal">
+          <div class="lookbook-image wide"><img src="Brvce%20girl%20.jpg" alt="BRVCE lookbook editorial image" loading="lazy"></div>
+          <div class="lookbook-caption">BRVCE / VISUAL ARCHIVE 003</div>
         </div>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="product-card">
-      <div class="product-image-wrap">
-        <img class="product-image"
-          src="Brvce%20boy%20.jpg"
-          alt="BRVCE Maison Noir"
-          loading="lazy">
+  <section id="release">
+    <div class="release-panel reveal">
+      <div class="section-label">04 / Next release</div>
+      <h2 class="section-title">THE NEXT<br>CHAPTER.</h2>
+      <div class="release-status">RELEASE DATE TO BE ANNOUNCED</div>
+      <p>The next BRVCE release is in development. Follow our official pages for confirmed announcements and availability.</p>
+      <a class="button button-outline" href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">Follow BRVCE</a>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="reveal">
+      <div class="section-label">05 / Community</div>
+      <h2 class="section-title">YOUR VOICE.<br>OUR STORY.</h2>
+    </div>
+    <div class="reviews-box reveal" style="margin-top:35px">
+      <div class="reviews-mark">“</div>
+      <h3>REVIEWS OPENING SOON</h3>
+      <p>There are no customer reviews yet. Once the first BRVCE orders are completed, genuine customer feedback may appear here.</p>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="reveal">
+      <div class="section-label">06 / Stay connected</div>
+      <h2 class="section-title">STAY IN<br>THE KNOW.</h2>
+      <p class="section-description">Sign up to send BRVCE your email address for future collection updates and announcements.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" name="email" placeholder="YOUR EMAIL ADDRESS" aria-label="Your email address" required>
+        <button class="button" type="submit" id="newsletterSubmit">SIGN UP</button>
+      </form>
+      <div class="form-message" id="newsletterMessage" aria-live="polite"></div>
+      <p style="font-size:.65rem;color:#777">Signing up sends your details to BRVCE. This form does not automatically create a mailing-list service.</p>
+    </div>
+  </section>
+
+  <section id="identity">
+    <div class="reveal">
+      <div class="section-label">07 / The identity</div>
+      <h2 class="section-title">WHO WE ARE.</h2>
+    </div>
+    <div class="identity-grid" style="margin-top:40px">
+      <div class="identity-card reveal">
+        <h3>OUR PURPOSE</h3>
+        <p>BRVCE exists to create an independent fashion identity. We believe clothing can represent more than a trend — it can reflect the individual behind it.</p>
       </div>
+      <div class="identity-card reveal">
+        <h3>OUR DIRECTION</h3>
+        <p>Our direction is built on originality, intention and creative independence. Every collection is part of a continuing story.</p>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="section-label">Founder</div>
+        <h3>BRVCE FOUNDER</h3>
+        <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON ↗</a>
+      </div>
+      <div class="team-card reveal">
+        <div class="section-label">Co-founder</div>
+        <h3>BRVCE CO-FOUNDER</h3>
+        <a href="https://www.instagram.com/labenjmin15k/" target="_blank" rel="noopener">@LABENJMIN15K ↗</a>
+      </div>
+    </div>
+  </section>
 
-      <div class="product-info">
-        <h3 class="product-name">MAISON NOIR</h3>
-        <p class="product-description">
-          A distinct addition to the collection.
-          Maison Noir reflects the BRVCE approach
-          to modern independent fashion.
-        </p>
-
-        <div class="product-details">
-          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
-          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
-        </div>
-
-        <p class="product-price">PRICE COMING SOON</p>
-        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
-
-        <div class="product-buttons">
-          <button class="add-button" onclick="addToBag('MAISON NOIR')">ADD TO BAG</button>
-          <button class="request-button" onclick="requestProduct('MAISON NOIR')">REQUEST NOW</button>
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-label">08 / Get in touch</div>
+        <h2 class="section-title">CONNECT<br>WITH BRVCE.</h2>
+        <p class="section-description">For enquiries and collection updates, contact BRVCE through our official channels.</p>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Official channels</div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TikTok ↗</a>
+          <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">Pinterest ↗</a>
+          <a href="https://wa.me/264816958435" target="_blank" rel="noopener">WhatsApp ↗</a>
         </div>
       </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- LOOKBOOK -->
-
-<section id="lookbook">
-  <p class="section-label">03 / THE LOOKBOOK</p>
-  <h2 class="section-title">A DIFFERENT<br>PERSPECTIVE.</h2>
-  <p class="section-copy">
-    The BRVCE visual archive. A closer look at the
-    pieces and the identity behind the collection.
-  </p>
-
-  <div class="lookbook-grid">
-    <div class="lookbook-item">
-      <img src="Brvce%20women.jpg" alt="Shadow Theory lookbook" loading="lazy">
-      <div class="lookbook-caption">SHADOW THEORY</div>
     </div>
-
-    <div class="lookbook-item">
-      <img src="Brvce%20man.jpg" alt="Outcast lookbook" loading="lazy">
-      <div class="lookbook-caption">OUTCAST</div>
-    </div>
-
-    <div class="lookbook-item">
-      <img src="Brvce%20girl%20.jpg" alt="Eclipse lookbook" loading="lazy">
-      <div class="lookbook-caption">ECLIPSE</div>
-    </div>
-
-    <div class="lookbook-item">
-      <img src="Brvce%20boy%20.jpg" alt="Maison Noir lookbook" loading="lazy">
-      <div class="lookbook-caption">MAISON NOIR</div>
-    </div>
-  </div>
-</section>
-
-<!-- COUNTDOWN -->
-
-<section id="launch">
-  <p class="section-label">04 / THE NEXT CHAPTER</p>
-  <h2 class="section-title">SOMETHING<br>IS COMING.</h2>
-
-  <div class="countdown-panel">
-    <p class="countdown-label">BRVCE COLLECTION LAUNCH</p>
-    <div class="countdown-status" id="countdownStatus">
-      DATE TO BE ANNOUNCED
-    </div>
-    <p class="section-copy" style="margin-left:auto;margin-right:auto">
-      The official launch date will be announced here.
-      Follow BRVCE for updates.
-    </p>
-  </div>
-</section>
-
-<!-- IDENTITY -->
-
-<section id="identity">
-  <p class="section-label">05 / THE IDENTITY</p>
-  <h2 class="section-title">NO RULES.<br>NO LIMITS.</h2>
-
-  <div class="editorial-grid">
-    <div class="editorial-item">
-      <h3>THE DESIGN</h3>
-      <p>
-        A balance of simplicity, strong statements and
-        unconventional ideas. Every detail contributes
-        to the identity of the brand.
-      </p>
-    </div>
-
-    <div class="editorial-item">
-      <h3>THE CULTURE</h3>
-      <p>
-        BRVCE is about individuality, confidence and
-        creating your own direction instead of following
-        everyone else's.
-      </p>
-    </div>
-
-    <div class="editorial-item">
-      <h3>THE PHILOSOPHY</h3>
-      <p>
-        Fashion is not simply about what you wear.
-        It is about how you express yourself and
-        what you choose to represent.
-      </p>
-    </div>
-
-    <div class="editorial-item">
-      <h3>THE FUTURE</h3>
-      <p>
-        A growing creative vision with room for
-        experimentation, new collections and
-        a constantly evolving identity.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- CUSTOMER REVIEWS -->
-
-<section id="reviews">
-  <p class="section-label">06 / THE COMMUNITY</p>
-  <h2 class="section-title">CUSTOMER<br>VOICES.</h2>
-
-  <div class="review-empty">
-    <h3>THE FIRST WORD IS YOURS.</h3>
-    <p>
-      Customer reviews will appear here as genuine
-      feedback is received. We don't publish invented reviews.
-    </p>
-  </div>
-</section>
-
-<!-- NEWSLETTER -->
-
-<section id="newsletter">
-  <p class="section-label">07 / STAY INFORMED</p>
-  <h2 class="section-title">THE BRVCE<br>LETTER.</h2>
-  <p class="section-copy">
-    Collection announcements, brand updates and
-    news from BRVCE. Subscribe to receive updates.
-  </p>
-
-  <div class="newsletter-box">
-    <p>ENTER YOUR EMAIL ADDRESS TO JOIN THE BRVCE MAILING LIST.</p>
-
-    <form id="newsletterForm" class="newsletter-form">
-      <input type="hidden" name="access_key" value="239ed441-3178-421f-a4d5-9b8862498724">
-      <input type="hidden" name="subject" value="New BRVCE Newsletter Subscriber">
-      <input type="hidden" name="from_name" value="BRVCE Newsletter">
-      <input type="checkbox" name="botcheck" style="display:none">
-
-      <input type="email" name="email" placeholder="YOUR EMAIL ADDRESS" required>
-      <button type="submit" id="newsletterButton">SUBSCRIBE</button>
-    </form>
-
-    <div class="newsletter-message" id="newsletterMessage" role="status"></div>
-    <p class="field-note">You can unsubscribe from future updates at any time by contacting BRVCE.</p>
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-  <p class="section-label">08 / CONNECT WITH BRVCE</p>
-  <h2 class="section-title">STAY<br>CONNECTED.</h2>
-
-  <p class="section-copy">
-    Follow the journey. Discover new releases,
-    updates and everything happening within BRVCE.
-  </p>
-
-  <div class="social-links">
-    <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TIKTOK</a>
-    <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">PINTEREST</a>
-    <a href="https://wa.me/264816958435" target="_blank" rel="noopener">WHATSAPP</a>
-  </div>
-</section>
-
-<!-- TEAM -->
-
-<section id="team">
-  <p class="section-label">09 / THE PEOPLE BEHIND BRVCE</p>
-  <h2 class="section-title">THE TEAM.</h2>
-
-  <div class="people-links">
-    <div class="person">
-      <small>FOUNDER</small>
-      <h3>YSL.KXNGSTON</h3>
-      <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON ↗</a>
-    </div>
-
-    <div class="person">
-      <small>CO-FOUNDER</small>
-      <h3>LABENJMIN15K</h3>
-      <a href="https://www.instagram.com/labenjmin15k/" target="_blank" rel="noopener">@LABENJMIN15K ↗</a>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="footer-logo">BRVCE</div>
-  <p class="footer-credit">
-    FOUNDED BY @YSL.KXNGSTON<br>
-    CO-FOUNDED BY @LABENJMIN15K
-  </p>
-  <p class="copyright">© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">BRVCE</div>
+      <p class="footer-credit">BUILT DIFFERENT. INDEPENDENT BY DESIGN.</p>
+    </div>
+    <div class="footer-credit">
+      FOUNDED BY <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON</a><br>
+      CO-FOUNDED BY <a href="https://www.instagram.com/labenjmin15k/" target="_blank" rel="noopener">@LABENJMIN15K</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BRVCE. ALL RIGHTS RESERVED.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </div>
 </footer>
 
-<!-- SHOPPING BAG AND ORDER MODAL -->
+<!-- BAG DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="bag-drawer" id="bagDrawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h2>YOUR BAG</h2>
+    <button class="close-button" id="closeBag">CLOSE ×</button>
+  </div>
+  <div class="bag-items" id="bagItems">
+    <p class="empty-bag">Your bag is currently empty.</p>
+  </div>
+  <p class="bag-note">Prices and availability will be confirmed by BRVCE. Adding items to your bag does not reserve stock or place an order.</p>
+  <button class="button" style="width:100%" id="bagCheckout">REQUEST BAG ITEMS</button>
+</aside>
 
-<div class="modal" id="orderModal">
-  <div class="modal-content">
-
-    <button class="close-modal" onclick="closeOrder()" aria-label="Close">&times;</button>
-
-    <h2>BRVCE.</h2>
-    <p class="modal-intro">YOUR SELECTED PIECES.</p>
-
-    <div id="bagItems">
-      <div class="bag-empty">YOUR BAG IS CURRENTLY EMPTY.</div>
+<!-- ORDER MODAL -->
+<div class="modal-backdrop" id="orderBackdrop">
+  <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div class="modal-head">
+      <div>
+        <div class="section-label">BRVCE / Order enquiry</div>
+        <h2 id="orderTitle">REQUEST YOUR PIECES.</h2>
+      </div>
+      <button class="close-button" id="closeOrder">CLOSE ×</button>
     </div>
-
     <div class="stock-warning">
-      <strong>STOCK AVAILABILITY NOTICE</strong>
-      <p>
-        Your selected items may be out of stock.
-        BRVCE will confirm availability before accepting your order.
-        Submitting this form does not guarantee availability.
-      </p>
+      Please note that your selected item may be out of stock. BRVCE will confirm availability before your order is accepted. Submitting this form does not guarantee that the item is available.
     </div>
-
-    <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
-
+    <form class="order-form" id="orderForm">
       <input type="hidden" name="access_key" value="239ed441-3178-421f-a4d5-9b8862498724">
       <input type="hidden" name="subject" value="New BRVCE Clothing Order Request">
       <input type="hidden" name="from_name" value="BRVCE Website">
       <input type="hidden" name="bag_items" id="bagItemsField">
-      <input type="checkbox" name="botcheck" style="display:none">
 
-      <div class="form-field">
-        <label for="customerSize">SIZE PREFERENCE</label>
-        <input type="text" id="customerSize" name="size_preference" placeholder="Enter preferred sizes">
-        <p class="field-note">Optional. BRVCE will confirm available sizes.</p>
-      </div>
-
-      <div class="form-field">
-        <label for="customerName">FULL NAME</label>
-        <input type="text" id="customerName" name="name" placeholder="Your full name" required>
-      </div>
-
-      <div class="form-field">
-        <label for="customerEmail">GMAIL ADDRESS</label>
-        <input type="email" id="customerEmail" name="email"
-          placeholder="example@gmail.com"
-          pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
-          title="Enter a Gmail address ending in @gmail.com"
-          required>
-      </div>
-
-      <div class="form-field">
-        <label for="customerPhone">PHONE NUMBER</label>
-        <input type="tel" id="customerPhone" name="phone"
-          placeholder="+264..."
-          pattern="\+[1-9][0-9]{7,14}"
-          title="Enter an international number starting with +"
-          required>
-      </div>
-
-      <div class="form-field">
-        <label for="customerMessage">ADDITIONAL DETAILS</label>
-        <textarea id="customerMessage" name="message"
-          placeholder="Any additional details?"></textarea>
-      </div>
-
-      <button type="submit" class="submit-button" id="submitButton">
-        SUBMIT ORDER REQUEST
-      </button>
-
-      <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+      <label>Selected item
+        <select name="item" id="itemSelect" required>
+          <option value="">Choose a piece</option>
+          <option>SHADOW THEORY</option>
+          <option>OUTCAST</option>
+          <option>ECLIPSE</option>
+          <option>MAISON NOIR</option>
+          <option>Multiple items — see bag details</option>
+        </select>
+      </label>
+      <label>Size preference
+        <input name="size" placeholder="Enter your preferred size (optional)">
+      </label>
+      <label>Full name
+        <input name="name" autocomplete="name" placeholder="Your full name" required>
+      </label>
+      <label>Gmail address
+        <input name="email" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+      </label>
+      <label>Phone number (include country code)
+        <input name="phone" type="tel" autocomplete="tel" placeholder="+264..." required>
+      </label>
+      <label>Additional details
+        <textarea name="message" placeholder="Anything else BRVCE should know? (optional)"></textarea>
+      </label>
+      <small>BRVCE currently accepts order enquiries for Namibia only. No payment is taken through this form. Payment details are discussed only after availability is confirmed.</small>
+      <button class="button" type="submit" id="orderSubmit">SUBMIT ORDER REQUEST</button>
+      <div class="order-status" id="orderStatus" aria-live="polite"></div>
     </form>
   </div>
 </div>
 
-<!-- MUSIC PLAYER -->
-
-<div class="music-player">
-  <button id="musicToggle" aria-label="Play music">▶</button>
-  <span>BRVCE SOUND</span>
+<!-- IMAGE VIEWER -->
+<div class="lightbox-backdrop" id="lightbox">
+  <div class="lightbox-content">
+    <button class="close-button lightbox-close" id="closeLightbox">CLOSE ×</button>
+    <img src="" alt="Enlarged BRVCE collection image" id="lightboxImage">
+  </div>
 </div>
 
-<audio id="brvce-audio" loop preload="none">
-  <source src="Shadows%20of%20evil.mp3" type="audio/mpeg">
-</audio>
+<!-- MUSIC -->
+<div class="music-player">
+  <button id="musicToggle" aria-label="Play music">▶</button>
+  <span class="music-label">BRVCE SOUNDTRACK</span>
+  <audio id="brvce-audio" loop preload="none">
+    <source src="Shadows%20of%20evil.mp3" type="audio/mpeg">
+  </audio>
+</div>
 
 <script>
-/* PRODUCT INFORMATION */
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-const productDescriptions = {
-  "SHADOW THEORY":"A statement in understated expression. Shadow Theory brings a distinctive presence to the BRVCE collection.",
-  "OUTCAST":"Created around individuality and independence. Outcast represents a direction that refuses to follow the expected.",
-  "ECLIPSE":"A refined expression with its own identity. Eclipse brings a different perspective to the BRVCE archive.",
-  "MAISON NOIR":"A distinct addition to the collection. Maison Noir reflects the BRVCE approach to modern independent fashion."
-};
+/* MOBILE NAVIGATION */
+$("#menuToggle").addEventListener("click", () => {
+  $("#navLinks").classList.toggle("open");
+});
+$$(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => $("#navLinks").classList.remove("open"));
+});
+
+/* SCROLL REVEAL */
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+$$(".reveal").forEach(el => revealObserver.observe(el));
 
 /* SHOPPING BAG */
-
+const products = ["SHADOW THEORY", "OUTCAST", "ECLIPSE", "MAISON NOIR"];
 let bag = [];
 
-const modal = document.getElementById("orderModal");
-const bagItems = document.getElementById("bagItems");
-const bagCount = document.getElementById("bagCount");
-const bagItemsField = document.getElementById("bagItemsField");
-
 function updateBag() {
-  bagCount.textContent = bag.length;
+  const count = bag.reduce((total, item) => total + item.quantity, 0);
+  $("#bagCount").textContent = count;
 
-  if (bag.length === 0) {
-    bagItems.innerHTML = '<div class="bag-empty">YOUR BAG IS CURRENTLY EMPTY. ADD A PIECE FROM THE COLLECTION.</div>';
+  if (!bag.length) {
+    $("#bagItems").innerHTML = '<p class="empty-bag">Your bag is currently empty.</p>';
   } else {
-    bagItems.innerHTML = bag.map((item,index) => `
+    $("#bagItems").innerHTML = bag.map(item => `
       <div class="bag-item">
-        <strong>${item}</strong>
-        <button type="button" class="remove-item" onclick="removeFromBag(${index})">REMOVE</button>
+        <div>
+          <strong>${item.name}</strong>
+          <small>PRICE TO BE CONFIRMED</small>
+          <div class="quantity-controls">
+            <button type="button" data-action="minus" data-name="${item.name}" aria-label="Decrease quantity">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-action="plus" data-name="${item.name}" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <button type="button" class="remove-item" data-action="remove" data-name="${item.name}">REMOVE</button>
       </div>
     `).join("");
   }
-
-  bagItemsField.value = bag.join(", ");
+  $("#bagItemsField").value = bag.map(item => `${item.name} × ${item.quantity}`).join(", ");
 }
 
-function addToBag(item) {
-  if (!bag.includes(item)) {
-    bag.push(item);
-    updateBag();
-    alert(item + " ADDED TO YOUR BRVCE BAG.");
-  } else {
-    alert(item + " IS ALREADY IN YOUR BAG.");
-  }
-}
-
-function removeFromBag(index) {
-  bag.splice(index,1);
+function addToBag(name) {
+  const existing = bag.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else bag.push({ name, quantity: 1 });
   updateBag();
 }
+
+$("#bagItems").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const item = bag.find(entry => entry.name === button.dataset.name);
+  if (!item) return;
+
+  if (button.dataset.action === "plus") item.quantity++;
+  if (button.dataset.action === "minus") item.quantity--;
+  if (button.dataset.action === "remove") item.quantity = 0;
+  bag = bag.filter(entry => entry.quantity > 0);
+  updateBag();
+});
 
 function openBag() {
-  modal.classList.add("active");
-  updateBag();
-  document.body.style.overflow = "hidden";
+  $("#drawerBackdrop").classList.add("open");
+  $("#bagDrawer").classList.add("open");
+  document.body.classList.add("locked");
 }
-
-function requestProduct(item) {
-  if (!bag.includes(item)) bag.push(item);
-  updateBag();
-  openBag();
+function closeBag() {
+  $("#drawerBackdrop").classList.remove("open");
+  $("#bagDrawer").classList.remove("open");
+  document.body.classList.remove("locked");
 }
+$("#openBag").addEventListener("click", openBag);
+$("#closeBag").addEventListener("click", closeBag);
+$("#drawerBackdrop").addEventListener("click", closeBag);
 
+$$(".add-button").forEach(button => {
+  button.addEventListener("click", () => {
+    addToBag(button.dataset.product);
+    button.textContent = "ADDED ✓";
+    setTimeout(() => button.textContent = "ADD TO BAG", 1300);
+  });
+});
+
+/* ORDER MODAL */
+function openOrder(item = "") {
+  if (item) $("#itemSelect").value = item;
+  else if (bag.length) $("#itemSelect").value = "Multiple items — see bag details";
+  $("#bagItemsField").value = bag.map(entry => `${entry.name} × ${entry.quantity}`).join(", ");
+  $("#orderBackdrop").classList.add("open");
+  document.body.classList.add("locked");
+  closeBag();
+}
 function closeOrder() {
-  modal.classList.remove("active");
-  document.body.style.overflow = "";
+  $("#orderBackdrop").classList.remove("open");
+  document.body.classList.remove("locked");
 }
-
-modal.addEventListener("click",function(event) {
-  if (event.target === modal) closeOrder();
+$$(".request-button").forEach(button => {
+  button.addEventListener("click", () => openOrder(button.dataset.product));
 });
-
-document.addEventListener("keydown",function(event) {
-  if (event.key === "Escape" && modal.classList.contains("active")) {
-    closeOrder();
+$("#bagCheckout").addEventListener("click", () => {
+  if (!bag.length) {
+    $("#bagItems").innerHTML = '<p class="empty-bag">Add a piece before requesting an order.</p>';
+    return;
   }
+  openOrder();
+});
+$("#closeOrder").addEventListener("click", closeOrder);
+$("#orderBackdrop").addEventListener("click", event => {
+  if (event.target === $("#orderBackdrop")) closeOrder();
 });
 
-/* ORDER SUBMISSION */
-
-const orderForm = document.getElementById("orderForm");
-const submitButton = document.getElementById("submitButton");
-const formMessage = document.getElementById("formMessage");
-
-orderForm.addEventListener("submit",async function(event) {
+/* ORDER FORM SUBMISSION */
+$("#orderForm").addEventListener("submit", async event => {
   event.preventDefault();
+  const form = event.currentTarget;
+  const email = form.elements.email.value.trim();
+  const phone = form.elements.phone.value.trim();
+  const status = $("#orderStatus");
+  const submit = $("#orderSubmit");
 
-  if (bag.length === 0) {
-    formMessage.textContent = "PLEASE ADD AT LEAST ONE PIECE TO YOUR BAG.";
-    formMessage.className = "form-message error";
+  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+    status.textContent = "Please enter a valid Gmail address ending in @gmail.com.";
+    return;
+  }
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    status.textContent = "Please enter a valid international phone number, including + and your country code.";
     return;
   }
 
-  if (!orderForm.reportValidity()) return;
-
-  bagItemsField.value = bag.join(", ");
-  submitButton.disabled = true;
-  submitButton.textContent = "SENDING...";
-
-  formMessage.className = "form-message";
-  formMessage.textContent = "";
+  submit.disabled = true;
+  submit.textContent = "SENDING...";
+  status.textContent = "Sending your request...";
 
   try {
-    const response = await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      body:new FormData(orderForm)
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: new FormData(form)
     });
-
     const result = await response.json();
 
     if (response.ok && result.success) {
-      formMessage.textContent = "YOUR REQUEST HAS BEEN SENT. BRVCE WILL CONTACT YOU TO CONFIRM AVAILABILITY.";
-      formMessage.className = "form-message success";
-
+      status.textContent = "Your request has been sent. BRVCE will contact you to confirm availability.";
+      form.reset();
       bag = [];
       updateBag();
-      orderForm.reset();
     } else {
-      throw new Error("Submission failed");
+      throw new Error(result.message || "Submission failed.");
     }
-  } catch(error) {
-    formMessage.textContent = "YOUR REQUEST COULD NOT BE SENT. CHECK YOUR CONNECTION AND TRY AGAIN.";
-    formMessage.className = "form-message error";
+  } catch (error) {
+    status.textContent = "Your request could not be sent. Please try again or contact BRVCE on WhatsApp.";
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "SUBMIT ORDER REQUEST";
+    submit.disabled = false;
+    submit.textContent = "SUBMIT ORDER REQUEST";
   }
 });
 
-/* NEWSLETTER */
-
-const newsletterForm = document.getElementById("newsletterForm");
-const newsletterButton = document.getElementById("newsletterButton");
-const newsletterMessage = document.getElementById("newsletterMessage");
-
-newsletterForm.addEventListener("submit",async function(event) {
+/* NEWSLETTER FORM */
+$("#newsletterForm").addEventListener("submit", async event => {
   event.preventDefault();
+  const form = event.currentTarget;
+  const message = $("#newsletterMessage");
+  const button = $("#newsletterSubmit");
+  button.disabled = true;
+  button.textContent = "SENDING...";
+  message.textContent = "Sending your signup...";
 
-  if (!newsletterForm.reportValidity()) return;
-
-  newsletterButton.disabled = true;
-  newsletterButton.textContent = "SENDING...";
-
-  newsletterMessage.className = "newsletter-message";
-  newsletterMessage.textContent = "";
+  const data = new FormData();
+  data.append("access_key", "239ed441-3178-421f-a4d5-9b8862498724");
+  data.append("subject", "New BRVCE Newsletter Signup");
+  data.append("from_name", "BRVCE Website");
+  data.append("email", form.elements.email.value.trim());
 
   try {
-    const response = await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      body:new FormData(newsletterForm)
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: data
     });
-
     const result = await response.json();
-
     if (response.ok && result.success) {
-      newsletterMessage.textContent = "THANK YOU. YOU HAVE BEEN ADDED TO THE BRVCE NEWSLETTER.";
-      newsletterMessage.className = "newsletter-message success";
-      newsletterForm.reset();
+      message.textContent = "Thank you. Your signup has been sent to BRVCE.";
+      form.reset();
     } else {
-      throw new Error("Newsletter submission failed");
+      throw new Error(result.message || "Signup failed.");
     }
-  } catch(error) {
-    newsletterMessage.textContent = "WE COULD NOT COMPLETE YOUR SIGN-UP. PLEASE TRY AGAIN.";
-    newsletterMessage.className = "newsletter-message error";
+  } catch (error) {
+    message.textContent = "Could not send your signup. Please try again later.";
   } finally {
-    newsletterButton.disabled = false;
-    newsletterButton.textContent = "SUBSCRIBE";
+    button.disabled = false;
+    button.textContent = "SIGN UP";
   }
+});
+
+/* IMAGE LIGHTBOX */
+$$(".product-image").forEach(container => {
+  container.addEventListener("click", () => {
+    const image = container.dataset.image;
+    $("#lightboxImage").src = image;
+    $("#lightboxImage").alt = container.dataset.title + " collection image";
+    $("#lightbox").classList.add("open");
+    document.body.classList.add("locked");
+  });
+});
+function closeLightbox() {
+  $("#lightbox").classList.remove("open");
+  document.body.classList.remove("locked");
+}
+$("#closeLightbox").addEventListener("click", closeLightbox);
+$("#lightbox").addEventListener("click", event => {
+  if (event.target === $("#lightbox")) closeLightbox();
 });
 
 /* MUSIC PLAYER */
-
-const audio = document.getElementById("brvce-audio");
-const musicToggle = document.getElementById("musicToggle");
-
-musicToggle.addEventListener("click",async function() {
+const audio = $("#brvce-audio");
+$("#musicToggle").addEventListener("click", async () => {
+  const button = $("#musicToggle");
   if (audio.paused) {
     try {
       await audio.play();
-      musicToggle.textContent = "Ⅱ";
-      musicToggle.setAttribute("aria-label","Pause music");
-    } catch(error) {
-      musicToggle.textContent = "▶";
-      musicToggle.setAttribute("aria-label","Play music");
+      button.textContent = "Ⅱ";
+      button.setAttribute("aria-label", "Pause music");
+    } catch {
+      button.textContent = "▶";
     }
   } else {
     audio.pause();
-    musicToggle.textContent = "▶";
-    musicToggle.setAttribute("aria-label","Play music");
+    button.textContent = "▶";
+    button.setAttribute("aria-label", "Play music");
   }
 });
 
-/* LAUNCH DATE
-   Add a confirmed date below when BRVCE announces one.
-   Format: new Date("2027-03-01T00:00:00")
-*/
-
-const launchDate = null;
-
-if (launchDate) {
-  const status = document.getElementById("countdownStatus");
-
-  function updateCountdown() {
-    const distance = launchDate.getTime() - Date.now();
-
-    if (distance <= 0) {
-      status.textContent = "THE COLLECTION IS HERE";
-      return;
-    }
-
-    const days = Math.floor(distance / (1000*60*60*24));
-    const hours = Math.floor((distance / (1000*60*60)) % 24);
-    const minutes = Math.floor((distance / (1000*60)) % 60);
-    const seconds = Math.floor((distance / 1000) % 60);
-
-    status.textContent = `${days} DAYS / ${hours} HRS / ${minutes} MIN / ${seconds} SEC`;
+/* KEYBOARD SUPPORT */
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeBag();
+    closeOrder();
+    closeLightbox();
+    $("#navLinks").classList.remove("open");
   }
-
-  updateCountdown();
-  setInterval(updateCountdown,1000);
-}
-
-/* INITIALISE */
-
-updateBag();
+});
 </script>
-
 </body>
 </html>
