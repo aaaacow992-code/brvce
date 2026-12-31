@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="BRVCE — Independent fashion. Built Different.">
+<meta name="description" content="BRVCE — Independent luxury fashion. Built Different.">
 <title>BRVCE — Built Different</title>
 
 <style>
@@ -53,6 +53,22 @@ button, input, select, textarea {
 
 button {
   cursor: pointer;
+}
+
+/* ACCESSIBILITY AND REMOTE NAVIGATION */
+
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
 }
 
 /* HEADER */
@@ -186,7 +202,7 @@ section {
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 55px 30px;
+  gap: 65px 35px;
   margin-top: 70px;
 }
 
@@ -195,44 +211,96 @@ section {
   overflow: hidden;
 }
 
+.product-image-wrap {
+  overflow: hidden;
+  background: #151515;
+}
+
 .product-image {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
-  background: #151515;
   filter: grayscale(15%);
   transition: filter .5s, transform .5s;
 }
 
 .product-card:hover .product-image {
   filter: grayscale(0%);
-  transform: scale(1.01);
+  transform: scale(1.025);
 }
 
 .product-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .product-name {
-  font-size: clamp(10px, 1.2vw, 13px);
-  letter-spacing: 4px;
-  font-weight: 700;
+  font-size: clamp(13px, 1.4vw, 17px);
+  letter-spacing: 5px;
+  font-weight: 800;
   overflow-wrap: anywhere;
 }
 
+.product-description {
+  color: var(--grey);
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 1px;
+  margin-top: 14px;
+  max-width: 430px;
+}
+
+.product-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  margin-top: 22px;
+}
+
+.detail-label {
+  display: block;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 3px;
+  margin-bottom: 9px;
+}
+
+.detail-value {
+  color: var(--white);
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.product-price {
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.price-note {
+  color: var(--grey);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.product-actions {
+  margin-top: 22px;
+}
+
 .order-button {
+  width: 100%;
   background: transparent;
   color: white;
   border: 1px solid #777;
-  padding: 14px 17px;
+  padding: 17px;
   font-size: 9px;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   transition: .3s;
 }
 
@@ -358,7 +426,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0,0,0,.9);
+  background: rgba(0,0,0,.93);
   justify-content: center;
   align-items: center;
   padding: 15px;
@@ -372,7 +440,7 @@ footer {
 .modal-content {
   position: relative;
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
@@ -405,6 +473,27 @@ footer {
   line-height: 1.9;
   letter-spacing: 2px;
   margin-bottom: 25px;
+}
+
+.selected-product {
+  background: #191919;
+  border: 1px solid #393939;
+  padding: 18px;
+  margin-bottom: 25px;
+}
+
+.selected-product strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.selected-product p {
+  color: var(--grey);
+  font-size: 10px;
+  line-height: 1.9;
+  letter-spacing: 1px;
 }
 
 .form-field {
@@ -444,6 +533,14 @@ footer {
 .form-field textarea {
   resize: vertical;
   min-height: 90px;
+}
+
+.field-note {
+  color: #777;
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  margin-top: 9px;
 }
 
 /* STOCK WARNING */
@@ -530,8 +627,8 @@ footer {
   color: white;
   border: none;
   font-size: 17px;
-  min-width: 25px;
-  min-height: 25px;
+  min-width: 30px;
+  min-height: 30px;
 }
 
 .music-player span {
@@ -563,7 +660,7 @@ footer {
   }
 
   .collection-grid {
-    gap: 40px 22px;
+    gap: 45px 22px;
   }
 }
 
@@ -638,24 +735,26 @@ footer {
 
   .collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 14px;
+    gap: 40px 14px;
     margin-top: 45px;
   }
 
-  .product-info {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-
   .product-name {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 2px;
   }
 
+  .product-description {
+    font-size: 10px;
+  }
+
+  .product-details {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
   .order-button {
-    width: 100%;
-    padding: 13px 8px;
+    padding: 14px 8px;
     font-size: 8px;
     letter-spacing: 2px;
   }
@@ -712,19 +811,8 @@ footer {
     gap: 35px;
   }
 
-  .product-info {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .product-name {
-    font-size: 11px;
-    letter-spacing: 3px;
-  }
-
-  .order-button {
-    width: auto;
-    padding: 12px;
+  .product-details {
+    grid-template-columns: 1fr 1fr;
   }
 
   nav {
@@ -738,6 +826,128 @@ footer {
 
   .modal-content {
     padding: 35px 19px;
+  }
+}
+
+/* LARGE SCREENS AND TELEVISIONS */
+
+@media (min-width: 1500px) {
+  header {
+    padding: 28px 8%;
+    min-height: 110px;
+  }
+
+  .logo {
+    font-size: 40px;
+  }
+
+  nav a {
+    font-size: 13px;
+    letter-spacing: 5px;
+  }
+
+  .hero {
+    min-height: 850px;
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+  .hero h1 {
+    font-size: clamp(150px, 12vw, 230px);
+    max-width: 1600px;
+  }
+
+  .hero-description {
+    font-size: 17px;
+    max-width: 650px;
+  }
+
+  section {
+    padding: 140px 10%;
+  }
+
+  .section-label {
+    font-size: 13px;
+  }
+
+  .section-title {
+    font-size: clamp(85px, 7vw, 125px);
+  }
+
+  .section-copy {
+    font-size: 17px;
+    max-width: 850px;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .product-name {
+    font-size: 16px;
+  }
+
+  .product-description {
+    font-size: 13px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+  }
+
+  .detail-value {
+    font-size: 12px;
+  }
+
+  .product-price {
+    font-size: 15px;
+  }
+
+  .order-button {
+    min-height: 60px;
+    font-size: 12px;
+  }
+
+  .editorial-item h3 {
+    font-size: 23px;
+  }
+
+  .editorial-item p {
+    font-size: 15px;
+  }
+
+  .social-links a {
+    font-size: 13px;
+    padding: 20px 25px;
+  }
+
+  .music-player {
+    padding: 18px 23px;
+  }
+
+  .music-player span {
+    font-size: 12px;
+  }
+
+  .music-player button {
+    font-size: 22px;
+  }
+}
+
+/* ULTRA-WIDE DISPLAYS */
+
+@media (min-width: 2200px) {
+  .hero,
+  section,
+  header,
+  footer {
+    padding-left: max(10%, calc((100% - 1900px) / 2));
+    padding-right: max(10%, calc((100% - 1900px) / 2));
+  }
+
+  .collection-grid {
+    gap: 50px;
   }
 }
 
@@ -792,74 +1002,190 @@ footer {
   </p>
 </section>
 
+<!-- COLLECTION -->
+
 <section id="collection">
   <p class="section-label">02 / THE COLLECTION</p>
   <h2 class="section-title">THE BRVCE<br>ARCHIVE.</h2>
   <p class="section-copy">
-    Explore the pieces. Each design represents a different
-    part of the BRVCE identity.
+    Discover the collection. Four expressions of the BRVCE
+    identity, brought together through independent design.
   </p>
 
   <div class="collection-grid">
 
+    <!-- SHADOW THEORY -->
+
     <article class="product-card">
-      <img class="product-image"
-           src="Brvce%20women.jpg"
-           alt="BRVCE Shadow Theory women's clothing"
-           loading="lazy">
+      <div class="product-image-wrap">
+        <img class="product-image"
+             src="Brvce%20women.jpg"
+             alt="BRVCE Shadow Theory clothing"
+             loading="lazy">
+      </div>
+
       <div class="product-info">
-        <span class="product-name">SHADOW THEORY</span>
-        <button class="order-button"
-                onclick="openOrder('SHADOW THEORY')">
-          ORDER NOW
-        </button>
+        <h3 class="product-name">SHADOW THEORY</h3>
+
+        <p class="product-description">
+          A statement in understated expression.
+          Shadow Theory brings a distinctive presence
+          to the BRVCE collection.
+        </p>
+
+        <div class="product-details">
+          <div>
+            <span class="detail-label">COLOR</span>
+            <span class="detail-value">AS PICTURED</span>
+          </div>
+          <div>
+            <span class="detail-label">SIZES</span>
+            <span class="detail-value">CONFIRM WITH BRVCE</span>
+          </div>
+        </div>
+
+        <p class="product-price">PRICE COMING SOON</p>
+        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
+
+        <div class="product-actions">
+          <button class="order-button"
+                  onclick="openOrder('SHADOW THEORY')">
+            REQUEST THIS PIECE
+          </button>
+        </div>
       </div>
     </article>
 
+    <!-- OUTCAST -->
+
     <article class="product-card">
-      <img class="product-image"
-           src="Brvce%20man.jpg"
-           alt="BRVCE Outcast men's clothing"
-           loading="lazy">
+      <div class="product-image-wrap">
+        <img class="product-image"
+             src="Brvce%20man.jpg"
+             alt="BRVCE Outcast clothing"
+             loading="lazy">
+      </div>
+
       <div class="product-info">
-        <span class="product-name">OUTCAST</span>
-        <button class="order-button"
-                onclick="openOrder('OUTCAST')">
-          ORDER NOW
-        </button>
+        <h3 class="product-name">OUTCAST</h3>
+
+        <p class="product-description">
+          Created around individuality and independence.
+          Outcast represents a direction that refuses
+          to follow the expected.
+        </p>
+
+        <div class="product-details">
+          <div>
+            <span class="detail-label">COLOR</span>
+            <span class="detail-value">AS PICTURED</span>
+          </div>
+          <div>
+            <span class="detail-label">SIZES</span>
+            <span class="detail-value">CONFIRM WITH BRVCE</span>
+          </div>
+        </div>
+
+        <p class="product-price">PRICE COMING SOON</p>
+        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
+
+        <div class="product-actions">
+          <button class="order-button"
+                  onclick="openOrder('OUTCAST')">
+            REQUEST THIS PIECE
+          </button>
+        </div>
       </div>
     </article>
 
+    <!-- ECLIPSE -->
+
     <article class="product-card">
-      <img class="product-image"
-           src="Brvce%20girl%20.jpg"
-           alt="BRVCE Eclipse girls clothing"
-           loading="lazy">
+      <div class="product-image-wrap">
+        <img class="product-image"
+             src="Brvce%20girl%20.jpg"
+             alt="BRVCE Eclipse clothing"
+             loading="lazy">
+      </div>
+
       <div class="product-info">
-        <span class="product-name">ECLIPSE</span>
-        <button class="order-button"
-                onclick="openOrder('ECLIPSE')">
-          ORDER NOW
-        </button>
+        <h3 class="product-name">ECLIPSE</h3>
+
+        <p class="product-description">
+          A refined expression with its own identity.
+          Eclipse brings a different perspective
+          to the BRVCE archive.
+        </p>
+
+        <div class="product-details">
+          <div>
+            <span class="detail-label">COLOR</span>
+            <span class="detail-value">AS PICTURED</span>
+          </div>
+          <div>
+            <span class="detail-label">SIZES</span>
+            <span class="detail-value">CONFIRM WITH BRVCE</span>
+          </div>
+        </div>
+
+        <p class="product-price">PRICE COMING SOON</p>
+        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
+
+        <div class="product-actions">
+          <button class="order-button"
+                  onclick="openOrder('ECLIPSE')">
+            REQUEST THIS PIECE
+          </button>
+        </div>
       </div>
     </article>
 
+    <!-- MAISON NOIR -->
+
     <article class="product-card">
-      <img class="product-image"
-           src="Brvce%20boy%20.jpg"
-           alt="BRVCE Maison Noir boys clothing"
-           loading="lazy">
+      <div class="product-image-wrap">
+        <img class="product-image"
+             src="Brvce%20boy%20.jpg"
+             alt="BRVCE Maison Noir clothing"
+             loading="lazy">
+      </div>
+
       <div class="product-info">
-        <span class="product-name">MAISON NOIR</span>
-        <button class="order-button"
-                onclick="openOrder('MAISON NOIR')">
-          ORDER NOW
-        </button>
+        <h3 class="product-name">MAISON NOIR</h3>
+
+        <p class="product-description">
+          A distinct addition to the collection.
+          Maison Noir reflects the BRVCE approach
+          to modern independent fashion.
+        </p>
+
+        <div class="product-details">
+          <div>
+            <span class="detail-label">COLOR</span>
+            <span class="detail-value">AS PICTURED</span>
+          </div>
+          <div>
+            <span class="detail-label">SIZES</span>
+            <span class="detail-value">CONFIRM WITH BRVCE</span>
+          </div>
+        </div>
+
+        <p class="product-price">PRICE COMING SOON</p>
+        <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
+
+        <div class="product-actions">
+          <button class="order-button"
+                  onclick="openOrder('MAISON NOIR')">
+            REQUEST THIS PIECE
+          </button>
+        </div>
       </div>
     </article>
 
   </div>
 </section>
+
+<!-- IDENTITY -->
 
 <section id="identity">
   <p class="section-label">03 / THE IDENTITY</p>
@@ -904,6 +1230,8 @@ footer {
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
   <p class="section-label">04 / CONNECT WITH BRVCE</p>
   <h2 class="section-title">STAY<br>CONNECTED.</h2>
@@ -926,6 +1254,8 @@ footer {
        target="_blank" rel="noopener">WHATSAPP</a>
   </div>
 </section>
+
+<!-- TEAM -->
 
 <section>
   <p class="section-label">05 / THE PEOPLE BEHIND BRVCE</p>
@@ -950,6 +1280,8 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="footer-logo">BRVCE</div>
   <p class="footer-credit">
@@ -970,6 +1302,14 @@ footer {
 
     <h2>BRVCE.</h2>
     <p>SUBMIT YOUR ORDER REQUEST BELOW.</p>
+
+    <div class="selected-product">
+      <strong id="selectedProductName">SELECTED PIECE</strong>
+      <p id="selectedProductDescription">
+        Your selected BRVCE piece will appear here.
+      </p>
+      <p>PRICE: COMING SOON</p>
+    </div>
 
     <form id="orderForm"
           action="https://api.web3forms.com/submit"
@@ -1003,6 +1343,16 @@ footer {
           Please note that your selected item may be out of stock.
           BRVCE will confirm availability before your order is accepted.
           Submitting this form does not guarantee that the item is available.
+        </p>
+      </div>
+
+      <div class="form-field">
+        <label for="customerSize">SIZE PREFERENCE</label>
+        <input type="text" id="customerSize"
+               name="size_preference"
+               placeholder="Enter your preferred size">
+        <p class="field-note">
+          Optional. BRVCE will confirm available sizes with you.
         </p>
       </div>
 
@@ -1063,26 +1413,63 @@ const modal = document.getElementById('orderModal');
 const itemSelect = document.getElementById('customerItem');
 const stockWarning = document.getElementById('stockWarning');
 
+const productDescriptions = {
+  'SHADOW THEORY':
+    'A statement in understated expression. Shadow Theory brings a distinctive presence to the BRVCE collection.',
+
+  'OUTCAST':
+    'Created around individuality and independence. Outcast represents a direction that refuses to follow the expected.',
+
+  'ECLIPSE':
+    'A refined expression with its own identity. Eclipse brings a different perspective to the BRVCE archive.',
+
+  'MAISON NOIR':
+    'A distinct addition to the collection. Maison Noir reflects the BRVCE approach to modern independent fashion.'
+};
+
+function updateSelectedProduct() {
+  const item = itemSelect.value;
+
+  document.getElementById('selectedProductName').textContent =
+    item || 'SELECTED PIECE';
+
+  document.getElementById('selectedProductDescription').textContent =
+    productDescriptions[item] ||
+    'Select a piece from the collection to see its description.';
+}
+
 function openOrder(item) {
   modal.classList.add('active');
   itemSelect.value = item;
   stockWarning.style.display = 'block';
 
+  updateSelectedProduct();
+
   const message = document.getElementById('formMessage');
   message.className = 'form-message';
   message.textContent = '';
+
+  document.body.style.overflow = 'hidden';
+
+  document.getElementById('customerSize').value = '';
+  document.getElementById('customerName').focus();
 }
 
 function closeOrder() {
   modal.classList.remove('active');
+  document.body.style.overflow = '';
 }
+
+itemSelect.addEventListener('change', updateSelectedProduct);
 
 modal.addEventListener('click', function(event) {
   if (event.target === modal) closeOrder();
 });
 
 document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape') closeOrder();
+  if (event.key === 'Escape' && modal.classList.contains('active')) {
+    closeOrder();
+  }
 });
 
 /* ORDER SUBMISSION */
@@ -1118,8 +1505,11 @@ orderForm.addEventListener('submit', async function(event) {
     if (response.ok && result.success) {
       formMessage.textContent =
         'YOUR ORDER REQUEST HAS BEEN SENT. BRVCE WILL CONTACT YOU.';
+
       formMessage.className = 'form-message success';
       orderForm.reset();
+      updateSelectedProduct();
+
     } else {
       throw new Error(result.message || 'Unable to send your order.');
     }
@@ -1127,6 +1517,7 @@ orderForm.addEventListener('submit', async function(event) {
   } catch (error) {
     formMessage.textContent =
       'YOUR ORDER COULD NOT BE SENT. PLEASE CHECK YOUR CONNECTION AND TRY AGAIN.';
+
     formMessage.className = 'form-message error';
 
   } finally {
@@ -1146,9 +1537,12 @@ musicToggle.addEventListener('click', async function() {
       await audio.play();
       musicToggle.textContent = 'Ⅱ';
       musicToggle.setAttribute('aria-label', 'Pause music');
+
     } catch (error) {
       musicToggle.textContent = '▶';
+      musicToggle.setAttribute('aria-label', 'Play music');
     }
+
   } else {
     audio.pause();
     musicToggle.textContent = '▶';
