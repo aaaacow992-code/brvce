@@ -3,964 +3,822 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="BRVCE — Independent luxury fashion. Built Different.">
 <title>BRVCE — Built Different</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 :root {
-  --black: #080808;
-  --white: #f4f2ed;
-  --grey: #999;
-  --line: #292929;
-  --red: #ff3030;
+  --black:#080808;
+  --panel:#111;
+  --white:#f4f2ed;
+  --grey:#929292;
+  --line:#292929;
+  --red:#ff3030;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* {margin:0;padding:0;box-sizing:border-box}
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 25px;
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
 }
 
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'Inter', sans-serif;
-  letter-spacing: 2px;
-  overflow-x: hidden;
+  background:var(--black);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  letter-spacing:2px;
+  overflow-x:hidden;
 }
 
-img {
-  max-width: 100%;
+body,button,input,select,textarea {font-family:Inter,sans-serif}
+img {width:100%;display:block}
+a {color:inherit;text-decoration:none}
+button {cursor:pointer}
+:focus-visible {outline:3px solid white;outline-offset:5px}
+
+.topline {
+  padding:10px 5%;
+  text-align:center;
+  color:#aaa;
+  border-bottom:1px solid var(--line);
+  font-size:9px;
+  letter-spacing:4px;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* ACCESSIBILITY AND REMOTE NAVIGATION */
-
-:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 5px;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 5px;
-}
-
-/* HEADER */
 
 header {
-  min-height: 85px;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  border-bottom: 1px solid var(--line);
+  min-height:85px;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  border-bottom:1px solid var(--line);
 }
 
 .logo {
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: 14px;
-  white-space: nowrap;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:14px;
 }
 
 nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 20px 35px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:18px 30px;
 }
 
 nav a {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--grey);
-  transition: .3s;
+  color:var(--grey);
+  font-size:9px;
+  letter-spacing:3px;
+  transition:.3s;
 }
 
-nav a:hover {
-  color: white;
+nav a:hover {color:white}
+
+.bag-link {
+  border:1px solid #555;
+  padding:12px 15px;
+  color:white;
 }
 
-/* HERO */
+.bag-count {color:white;font-weight:800}
 
 .hero {
-  min-height: min(690px, 90vh);
-  padding: clamp(75px, 12vw, 140px) 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-bottom: 1px solid var(--line);
+  min-height:min(750px,90vh);
+  padding:120px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 80% 50%,#1b1b1b 0%,transparent 55%),
+    #080808;
 }
 
-.eyebrow {
-  color: var(--grey);
-  font-size: 10px;
-  letter-spacing: 8px;
-  line-height: 2;
-  margin-bottom: 35px;
+.eyebrow,.section-label {
+  color:var(--grey);
+  font-size:10px;
+  letter-spacing:7px;
+  line-height:2;
+  margin-bottom:30px;
 }
 
 .hero h1 {
-  font-size: clamp(52px, 13vw, 165px);
-  font-weight: 900;
-  letter-spacing: clamp(1px, .5vw, 5px);
-  line-height: 1.05;
-  max-width: 1100px;
-  overflow-wrap: anywhere;
+  font-size:clamp(65px,14vw,175px);
+  line-height:.98;
+  font-weight:900;
+  letter-spacing:2px;
 }
 
-.hero h1 span {
-  color: #555;
-}
+.hero h1 span {color:#555}
 
 .hero-description {
-  margin-top: 35px;
-  max-width: 480px;
-  color: var(--grey);
-  font-size: 13px;
-  line-height: 2.2;
+  max-width:470px;
+  margin-top:35px;
+  color:var(--grey);
+  font-size:12px;
+  line-height:2.2;
 }
 
-.hero-link {
-  margin-top: 35px;
-  width: fit-content;
-  max-width: 100%;
-  border: 1px solid #777;
-  padding: 18px 25px;
-  font-size: 10px;
-  letter-spacing: 5px;
-  transition: .3s;
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:35px;
 }
 
-.hero-link:hover {
-  background: white;
-  color: black;
+.outline-button,.solid-button {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:50px;
+  padding:16px 22px;
+  font-size:9px;
+  letter-spacing:4px;
+  border:1px solid #777;
+  transition:.3s;
 }
 
-/* SECTIONS */
+.outline-button:hover {background:white;color:black}
+.solid-button {background:white;color:black;border-color:white}
+.solid-button:hover {background:#bbb}
 
 section {
-  padding: clamp(75px, 10vw, 120px) 8%;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-label {
-  color: var(--grey);
-  font-size: 10px;
-  letter-spacing: 8px;
-  line-height: 2;
-  margin-bottom: 35px;
+  padding:100px 8%;
+  border-bottom:1px solid var(--line);
 }
 
 .section-title {
-  font-size: clamp(36px, 7vw, 85px);
-  font-weight: 900;
-  letter-spacing: clamp(1px, .4vw, 5px);
-  line-height: 1.15;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
+  font-size:clamp(38px,7vw,90px);
+  line-height:1.08;
+  font-weight:900;
+  letter-spacing:2px;
 }
 
 .section-copy {
-  max-width: 650px;
-  margin-top: 30px;
-  color: var(--grey);
-  line-height: 2.2;
-  font-size: 13px;
+  max-width:650px;
+  margin-top:28px;
+  color:var(--grey);
+  font-size:12px;
+  line-height:2.2;
 }
 
 /* COLLECTION */
 
 .collection-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 65px 35px;
-  margin-top: 70px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:65px 35px;
+  margin-top:65px;
 }
 
-.product-card {
-  min-width: 0;
-  overflow: hidden;
-}
+.product-card {min-width:0}
 
 .product-image-wrap {
-  overflow: hidden;
-  background: #151515;
+  overflow:hidden;
+  background:#151515;
 }
 
 .product-image {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
-  filter: grayscale(15%);
-  transition: filter .5s, transform .5s;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  filter:grayscale(15%);
+  transition:.6s;
 }
 
 .product-card:hover .product-image {
-  filter: grayscale(0%);
-  transform: scale(1.025);
+  transform:scale(1.025);
+  filter:grayscale(0%);
 }
 
-.product-info {
-  margin-top: 24px;
-}
+.product-info {padding-top:22px}
 
 .product-name {
-  font-size: clamp(13px, 1.4vw, 17px);
-  letter-spacing: 5px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:5px;
 }
 
 .product-description {
-  color: var(--grey);
-  font-size: 11px;
-  line-height: 2;
-  letter-spacing: 1px;
-  margin-top: 14px;
-  max-width: 430px;
+  max-width:440px;
+  color:var(--grey);
+  font-size:11px;
+  line-height:2;
+  letter-spacing:1px;
+  margin-top:14px;
 }
 
 .product-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 20px 0;
-  margin-top: 22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:18px 0;
+  margin-top:20px;
 }
 
 .detail-label {
-  display: block;
-  color: #777;
-  font-size: 8px;
-  letter-spacing: 3px;
-  margin-bottom: 9px;
+  display:block;
+  color:#777;
+  font-size:8px;
+  letter-spacing:3px;
+  margin-bottom:8px;
 }
 
 .detail-value {
-  color: var(--white);
-  font-size: 10px;
-  letter-spacing: 2px;
-  line-height: 1.8;
+  font-size:10px;
+  line-height:1.8;
 }
 
 .product-price {
-  margin-top: 20px;
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: 700;
+  margin-top:18px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
 }
 
 .price-note {
-  color: var(--grey);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-top: 8px;
+  margin-top:8px;
+  color:var(--grey);
+  font-size:9px;
 }
 
-.product-actions {
-  margin-top: 22px;
+.product-buttons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:20px;
 }
 
-.order-button {
-  width: 100%;
-  background: transparent;
-  color: white;
-  border: 1px solid #777;
-  padding: 17px;
-  font-size: 9px;
-  letter-spacing: 5px;
-  transition: .3s;
+.product-buttons button {
+  min-height:48px;
+  padding:12px 8px;
+  font-size:8px;
+  letter-spacing:2px;
+  font-weight:700;
 }
 
-.order-button:hover {
-  background: white;
-  color: black;
+.add-button {
+  background:transparent;
+  color:white;
+  border:1px solid #777;
+}
+
+.request-button {
+  background:white;
+  color:black;
+  border:1px solid white;
+}
+
+.add-button:hover {background:#222}
+.request-button:hover {background:#bbb}
+
+/* LOOKBOOK */
+
+.lookbook-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:55px;
+}
+
+.lookbook-item {
+  position:relative;
+  overflow:hidden;
+  background:#151515;
+}
+
+.lookbook-item img {
+  aspect-ratio:3/4;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.lookbook-item:hover img {transform:scale(1.04)}
+
+.lookbook-caption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:25px 12px 15px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+/* COUNTDOWN */
+
+.countdown-panel {
+  margin-top:45px;
+  padding:45px 25px;
+  border:1px solid var(--line);
+  text-align:center;
+}
+
+.countdown-label {
+  color:var(--grey);
+  font-size:9px;
+  letter-spacing:5px;
+}
+
+.countdown-status {
+  margin-top:22px;
+  font-size:clamp(25px,5vw,45px);
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+.countdown-units {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:30px;
+}
+
+.countdown-unit strong {
+  display:block;
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.countdown-unit span {
+  color:var(--grey);
+  font-size:8px;
+  letter-spacing:3px;
 }
 
 /* EDITORIAL */
 
 .editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 65px;
-  margin-top: 70px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:55px 35px;
+  margin-top:60px;
 }
 
 .editorial-item h3 {
-  font-size: 18px;
-  letter-spacing: 7px;
-  margin-bottom: 22px;
+  font-size:17px;
+  letter-spacing:6px;
+  margin-bottom:18px;
 }
 
 .editorial-item p {
-  font-size: 12px;
-  color: var(--grey);
-  line-height: 2.2;
-  max-width: 430px;
+  color:var(--grey);
+  font-size:12px;
+  line-height:2.2;
+  max-width:450px;
 }
 
-/* SOCIAL LINKS */
+/* REVIEWS */
+
+.review-empty {
+  margin-top:40px;
+  padding:40px 25px;
+  border:1px solid var(--line);
+  text-align:center;
+}
+
+.review-empty h3 {
+  font-size:16px;
+  letter-spacing:4px;
+}
+
+.review-empty p {
+  margin-top:15px;
+  color:var(--grey);
+  font-size:11px;
+  line-height:2;
+}
+
+/* NEWSLETTER */
+
+.newsletter-box {
+  margin-top:40px;
+  max-width:650px;
+  padding:35px;
+  background:#111;
+  border:1px solid #333;
+}
+
+.newsletter-box p {
+  color:var(--grey);
+  font-size:11px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.newsletter-form {
+  display:flex;
+  gap:10px;
+}
+
+.newsletter-form input {
+  flex:1;
+  min-width:0;
+  min-height:50px;
+  padding:14px;
+  background:#080808;
+  color:white;
+  border:1px solid #444;
+  font-size:11px;
+}
+
+.newsletter-form button {
+  min-height:50px;
+  padding:12px 18px;
+  background:white;
+  color:black;
+  border:0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.newsletter-message {
+  display:none;
+  margin-top:15px;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.newsletter-message.success {display:block;color:#b8e6b8}
+.newsletter-message.error {display:block;color:#ff9999}
+
+/* SOCIALS AND TEAM */
 
 .social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 35px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
 }
 
 .social-links a {
-  border: 1px solid #444;
-  padding: 16px 20px;
-  font-size: 10px;
-  letter-spacing: 4px;
-  transition: .3s;
+  padding:16px 20px;
+  border:1px solid #444;
+  font-size:9px;
+  letter-spacing:3px;
+  transition:.3s;
 }
 
-.social-links a:hover {
-  background: white;
-  color: black;
-}
-
-/* TEAM */
+.social-links a:hover {background:white;color:black}
 
 .people-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  margin-top: 40px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:40px;
 }
 
 .person {
-  padding: 30px;
-  border: 1px solid var(--line);
-  min-width: 0;
+  padding:30px;
+  border:1px solid var(--line);
 }
 
 .person small {
-  color: var(--grey);
-  font-size: 9px;
-  letter-spacing: 7px;
+  color:var(--grey);
+  font-size:9px;
+  letter-spacing:6px;
 }
 
 .person h3 {
-  margin-top: 20px;
-  font-size: 17px;
-  letter-spacing: 5px;
-  overflow-wrap: anywhere;
+  margin-top:18px;
+  font-size:16px;
+  letter-spacing:4px;
 }
 
 .person a {
-  display: inline-block;
-  margin-top: 20px;
-  font-size: 11px;
-  color: var(--grey);
-  letter-spacing: 3px;
-  overflow-wrap: anywhere;
+  display:inline-block;
+  margin-top:20px;
+  color:var(--grey);
+  font-size:10px;
+  letter-spacing:3px;
 }
 
 /* FOOTER */
 
 footer {
-  padding: 65px 8%;
-  text-align: center;
+  padding:65px 8%;
+  text-align:center;
 }
 
 .footer-logo {
-  font-size: clamp(30px, 6vw, 45px);
-  font-weight: 900;
-  letter-spacing: 15px;
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:15px;
 }
 
 .footer-credit {
-  margin-top: 25px;
-  color: var(--grey);
-  font-size: 9px;
-  letter-spacing: 5px;
-  line-height: 3;
+  margin-top:25px;
+  color:var(--grey);
+  font-size:9px;
+  letter-spacing:4px;
+  line-height:3;
 }
 
 .copyright {
-  color: #666;
-  font-size: 9px;
-  letter-spacing: 3px;
-  line-height: 2;
-  margin-top: 30px;
+  margin-top:25px;
+  color:#666;
+  font-size:9px;
+  letter-spacing:3px;
 }
 
-/* ORDER MODAL */
+/* MODALS */
 
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0,0,0,.93);
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-  overflow-y: auto;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.94);
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+  overflow-y:auto;
 }
 
-.modal.active {
-  display: flex;
-}
+.modal.active {display:flex}
 
 .modal-content {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  max-height: 90dvh;
-  overflow-y: auto;
-  background: #111;
-  border: 1px solid #444;
-  padding: 38px 28px;
-  margin: auto;
+  position:relative;
+  width:100%;
+  max-width:550px;
+  max-height:90vh;
+  max-height:90dvh;
+  overflow-y:auto;
+  background:#111;
+  border:1px solid #444;
+  padding:38px 27px;
+  margin:auto;
 }
 
 .close-modal {
-  position: absolute;
-  right: 18px;
-  top: 12px;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 28px;
-  padding: 5px;
+  position:absolute;
+  top:10px;
+  right:15px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
 }
 
 .modal-content h2 {
-  font-size: clamp(26px, 7vw, 35px);
-  letter-spacing: 7px;
-  margin-bottom: 15px;
+  font-size:30px;
+  letter-spacing:7px;
+  margin-bottom:12px;
 }
 
-.modal-content > p {
-  color: var(--grey);
-  font-size: 11px;
-  line-height: 1.9;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+.modal-intro {
+  color:var(--grey);
+  font-size:10px;
+  line-height:2;
+  margin-bottom:25px;
 }
 
-.selected-product {
-  background: #191919;
-  border: 1px solid #393939;
-  padding: 18px;
-  margin-bottom: 25px;
+.bag-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.selected-product strong {
-  display: block;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
+.bag-item strong {
+  font-size:10px;
+  letter-spacing:2px;
 }
 
-.selected-product p {
-  color: var(--grey);
-  font-size: 10px;
-  line-height: 1.9;
-  letter-spacing: 1px;
+.remove-item {
+  background:none;
+  color:#ff7777;
+  border:0;
+  font-size:9px;
+  letter-spacing:2px;
+  padding:10px;
 }
 
-.form-field {
-  margin-bottom: 17px;
+.bag-empty {
+  padding:20px;
+  color:var(--grey);
+  font-size:11px;
+  line-height:2;
+  border:1px solid var(--line);
 }
+
+.form-field {margin-bottom:17px}
 
 .form-field label {
-  display: block;
-  color: #bbb;
-  font-size: 9px;
-  letter-spacing: 4px;
-  margin-bottom: 12px;
+  display:block;
+  color:#bbb;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-bottom:11px;
 }
 
 .form-field input,
 .form-field select,
 .form-field textarea {
-  width: 100%;
-  min-height: 48px;
-  background: #080808;
-  border: 1px solid #393939;
-  color: white;
-  padding: 14px;
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 1px;
-  outline: none;
-  border-radius: 0;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-  border-color: white;
+  width:100%;
+  min-height:48px;
+  padding:14px;
+  background:#080808;
+  color:white;
+  border:1px solid #393939;
+  border-radius:0;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 .form-field textarea {
-  resize: vertical;
-  min-height: 90px;
+  min-height:90px;
+  resize:vertical;
 }
 
 .field-note {
-  color: #777;
-  font-size: 9px;
-  line-height: 1.8;
-  letter-spacing: 1px;
-  margin-top: 9px;
+  margin-top:8px;
+  color:#777;
+  font-size:9px;
+  line-height:1.8;
 }
 
-/* STOCK WARNING */
-
 .stock-warning {
-  padding: 20px;
-  margin: 5px 0 25px;
-  background: rgba(255, 35, 35, .08);
-  border: 1px solid var(--red);
-  border-left: 4px solid var(--red);
-  color: #ff5555;
+  padding:20px;
+  margin:20px 0;
+  background:rgba(255,35,35,.08);
+  border:1px solid var(--red);
+  border-left:4px solid var(--red);
+  color:#ff8585;
 }
 
 .stock-warning strong {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 4px;
-  line-height: 1.8;
-  margin-bottom: 12px;
-  color: #ff3838;
+  display:block;
+  margin-bottom:10px;
+  color:#ff3838;
+  font-size:10px;
+  letter-spacing:3px;
 }
 
 .stock-warning p {
-  font-size: 11px;
-  line-height: 1.9;
-  letter-spacing: 1px;
-  color: #ff8585;
+  font-size:10px;
+  line-height:1.9;
+  letter-spacing:1px;
 }
 
 .submit-button {
-  width: 100%;
-  min-height: 52px;
-  padding: 17px;
-  background: white;
-  color: black;
-  border: none;
-  font-weight: 800;
-  letter-spacing: 5px;
-  font-size: 10px;
-  margin-top: 10px;
+  width:100%;
+  min-height:52px;
+  margin-top:10px;
+  padding:16px;
+  background:white;
+  color:black;
+  border:0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
 }
 
-.submit-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
+.submit-button:disabled {opacity:.5;cursor:wait}
 
 .form-message {
-  margin-top: 18px;
-  font-size: 12px;
-  line-height: 1.8;
-  display: none;
-  letter-spacing: 1px;
+  display:none;
+  margin-top:17px;
+  font-size:11px;
+  line-height:1.9;
 }
 
-.form-message.success {
-  display: block;
-  color: #b8e6b8;
-}
-
-.form-message.error {
-  display: block;
-  color: #ff9999;
-}
+.form-message.success {display:block;color:#b8e6b8}
+.form-message.error {display:block;color:#ff9999}
 
 /* MUSIC PLAYER */
 
 .music-player {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 900;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  background: #151515;
-  border: 1px solid #444;
-  padding: 12px 16px;
-  max-width: calc(100vw - 25px);
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  z-index:900;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 15px;
+  background:#151515;
+  border:1px solid #444;
 }
 
 .music-player button {
-  background: none;
-  color: white;
-  border: none;
-  font-size: 17px;
-  min-width: 30px;
-  min-height: 30px;
+  min-width:30px;
+  min-height:30px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:17px;
 }
 
 .music-player span {
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #aaa;
+  color:#aaa;
+  font-size:9px;
+  letter-spacing:3px;
 }
 
 /* TABLETS */
 
-@media (min-width: 701px) and (max-width: 1024px) {
-  header {
-    padding-left: 5%;
-    padding-right: 5%;
-  }
-
-  nav {
-    gap: 18px;
-  }
-
-  nav a {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  section {
-    padding-left: 6%;
-    padding-right: 6%;
-  }
-
-  .collection-grid {
-    gap: 45px 22px;
-  }
+@media(min-width:701px) and (max-width:1100px) {
+  header {padding-left:5%;padding-right:5%}
+  nav {gap:15px}
+  .lookbook-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* PHONES */
 
-@media (max-width: 700px) {
+@media(max-width:700px) {
   header {
-    min-height: auto;
-    padding: 22px 6%;
-    flex-direction: column;
-    align-items: center;
-    gap: 22px;
+    flex-direction:column;
+    padding:22px 5%;
+    gap:20px;
   }
 
-  .logo {
-    font-size: 25px;
-    letter-spacing: 12px;
-  }
+  .logo {font-size:25px;letter-spacing:11px}
 
   nav {
-    width: 100%;
-    justify-content: center;
-    gap: 15px 22px;
+    justify-content:center;
+    gap:15px 17px;
   }
 
-  nav a {
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
+  nav a {font-size:8px;letter-spacing:2px}
 
-  .hero {
-    min-height: 570px;
-    padding: 90px 7%;
-  }
+  .hero {min-height:570px;padding:85px 7%}
+  .hero h1 {font-size:clamp(55px,13vw,90px)}
+  .eyebrow,.section-label {font-size:9px;letter-spacing:5px}
 
-  .hero h1 {
-    font-size: clamp(47px, 12vw, 85px);
-    letter-spacing: 2px;
-  }
-
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 5px;
-  }
-
-  .hero-description {
-    font-size: 12px;
-  }
-
-  .hero-link {
-    font-size: 9px;
-    letter-spacing: 3px;
-    padding: 16px 18px;
-  }
-
-  section {
-    padding: 80px 7%;
-  }
-
-  .section-label {
-    letter-spacing: 5px;
-  }
-
-  .section-title {
-    font-size: clamp(34px, 8vw, 60px);
-    letter-spacing: 2px;
-  }
-
-  .section-copy {
-    font-size: 12px;
-  }
+  section {padding:75px 7%}
+  .section-title {font-size:clamp(35px,9vw,62px)}
+  .section-copy {font-size:11px}
 
   .collection-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 14px;
-    margin-top: 45px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:40px 14px;
   }
 
-  .product-name {
-    font-size: 11px;
-    letter-spacing: 2px;
-  }
+  .product-name {font-size:11px;letter-spacing:2px}
+  .product-description {font-size:10px}
+  .product-details {grid-template-columns:1fr;gap:12px}
+  .product-buttons {grid-template-columns:1fr}
+  .product-buttons button {font-size:8px}
 
-  .product-description {
-    font-size: 10px;
-  }
+  .lookbook-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editorial-grid {grid-template-columns:1fr;gap:35px}
+  .people-links {grid-template-columns:1fr}
 
-  .product-details {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
+  .newsletter-box {padding:23px}
+  .newsletter-form {flex-direction:column}
+  .newsletter-form button {width:100%}
 
-  .order-button {
-    padding: 14px 8px;
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-
-  .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin-top: 45px;
-  }
-
-  .editorial-item h3 {
-    font-size: 16px;
-    letter-spacing: 5px;
-  }
-
-  .people-links {
-    grid-template-columns: 1fr;
-  }
-
-  .person {
-    padding: 25px;
-  }
-
-  .social-links {
-    gap: 10px;
-  }
-
-  .social-links a {
-    padding: 14px 15px;
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  .footer-logo {
-    letter-spacing: 12px;
-  }
-
-  .footer-credit {
-    letter-spacing: 3px;
-  }
-
-  .music-player {
-    bottom: 10px;
-    right: 10px;
-    padding: 10px 13px;
-  }
+  .footer-logo {font-size:35px;letter-spacing:12px}
+  .music-player {right:8px;bottom:8px}
 }
 
-/* VERY SMALL PHONES */
+/* SMALL PHONES */
 
-@media (max-width: 380px) {
-  .collection-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .product-details {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  nav {
-    gap: 14px;
-  }
-
-  nav a {
-    font-size: 7px;
-    letter-spacing: 2px;
-  }
-
-  .modal-content {
-    padding: 35px 19px;
-  }
+@media(max-width:380px) {
+  .collection-grid {grid-template-columns:1fr}
+  .product-details {grid-template-columns:1fr 1fr}
+  .lookbook-grid {gap:8px}
+  .modal-content {padding:35px 18px}
 }
 
-/* LARGE SCREENS AND TELEVISIONS */
+/* LARGE SCREENS */
 
-@media (min-width: 1500px) {
-  header {
-    padding: 28px 8%;
-    min-height: 110px;
-  }
-
-  .logo {
-    font-size: 40px;
-  }
-
-  nav a {
-    font-size: 13px;
-    letter-spacing: 5px;
-  }
-
-  .hero {
-    min-height: 850px;
-    padding-left: 10%;
-    padding-right: 10%;
-  }
-
-  .hero h1 {
-    font-size: clamp(150px, 12vw, 230px);
-    max-width: 1600px;
-  }
-
-  .hero-description {
-    font-size: 17px;
-    max-width: 650px;
-  }
-
-  section {
-    padding: 140px 10%;
-  }
-
-  .section-label {
-    font-size: 13px;
-  }
-
-  .section-title {
-    font-size: clamp(85px, 7vw, 125px);
-  }
-
-  .section-copy {
-    font-size: 17px;
-    max-width: 850px;
-  }
-
-  .collection-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 35px;
-  }
-
-  .product-name {
-    font-size: 16px;
-  }
-
-  .product-description {
-    font-size: 13px;
-  }
-
-  .detail-label {
-    font-size: 10px;
-  }
-
-  .detail-value {
-    font-size: 12px;
-  }
-
-  .product-price {
-    font-size: 15px;
-  }
-
-  .order-button {
-    min-height: 60px;
-    font-size: 12px;
-  }
-
-  .editorial-item h3 {
-    font-size: 23px;
-  }
-
-  .editorial-item p {
-    font-size: 15px;
-  }
-
-  .social-links a {
-    font-size: 13px;
-    padding: 20px 25px;
-  }
-
-  .music-player {
-    padding: 18px 23px;
-  }
-
-  .music-player span {
-    font-size: 12px;
-  }
-
-  .music-player button {
-    font-size: 22px;
-  }
+@media(min-width:1500px) {
+  header {padding:30px 9%;min-height:110px}
+  .logo {font-size:40px}
+  nav a {font-size:12px}
+  .hero {min-height:850px;padding-left:10%;padding-right:10%}
+  .hero h1 {font-size:clamp(150px,12vw,230px)}
+  section {padding:140px 10%}
+  .collection-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:35px}
+  .lookbook-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product-name {font-size:15px}
+  .product-description {font-size:13px}
+  .product-buttons button {font-size:10px}
 }
 
-/* ULTRA-WIDE DISPLAYS */
-
-@media (min-width: 2200px) {
-  .hero,
-  section,
-  header,
-  footer {
-    padding-left: max(10%, calc((100% - 1900px) / 2));
-    padding-right: max(10%, calc((100% - 1900px) / 2));
-  }
-
-  .collection-grid {
-    gap: 50px;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
   }
 }
 </style>
@@ -968,28 +826,44 @@ footer {
 
 <body>
 
+<div class="topline">BRVCE — INDEPENDENT FASHION — BUILT DIFFERENT</div>
+
 <header>
   <a href="#" class="logo">BRVCE</a>
+
   <nav>
     <a href="#vision">VISION</a>
     <a href="#collection">COLLECTION</a>
+    <a href="#lookbook">LOOKBOOK</a>
     <a href="#identity">IDENTITY</a>
     <a href="#contact">CONTACT</a>
+    <a href="#" class="bag-link" onclick="openBag();return false">
+      BAG (<span class="bag-count" id="bagCount">0</span>)
+    </a>
   </nav>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <div class="hero">
   <p class="eyebrow">INDEPENDENT FASHION / EST. BRVCE</p>
   <h1>BUILT<br><span>DIFFERENT.</span></h1>
+
   <p class="hero-description">
     Not made to fit in. Not made to follow.
     BRVCE is an expression of identity, individuality
     and a different way of seeing the world.
   </p>
-  <a href="#collection" class="hero-link">EXPLORE THE COLLECTION</a>
+
+  <div class="hero-actions">
+    <a href="#collection" class="outline-button">EXPLORE COLLECTION</a>
+    <a href="#lookbook" class="solid-button">VIEW LOOKBOOK</a>
+  </div>
 </div>
+
+<!-- VISION -->
 
 <section id="vision">
   <p class="section-label">01 / THE VISION</p>
@@ -1008,25 +882,22 @@ footer {
   <p class="section-label">02 / THE COLLECTION</p>
   <h2 class="section-title">THE BRVCE<br>ARCHIVE.</h2>
   <p class="section-copy">
-    Discover the collection. Four expressions of the BRVCE
-    identity, brought together through independent design.
+    Four expressions of the BRVCE identity.
+    Explore the pieces and add your selection to your bag.
   </p>
 
   <div class="collection-grid">
 
-    <!-- SHADOW THEORY -->
-
     <article class="product-card">
       <div class="product-image-wrap">
         <img class="product-image"
-             src="Brvce%20women.jpg"
-             alt="BRVCE Shadow Theory clothing"
-             loading="lazy">
+          src="Brvce%20women.jpg"
+          alt="BRVCE Shadow Theory"
+          loading="lazy">
       </div>
 
       <div class="product-info">
         <h3 class="product-name">SHADOW THEORY</h3>
-
         <p class="product-description">
           A statement in understated expression.
           Shadow Theory brings a distinctive presence
@@ -1034,41 +905,30 @@ footer {
         </p>
 
         <div class="product-details">
-          <div>
-            <span class="detail-label">COLOR</span>
-            <span class="detail-value">AS PICTURED</span>
-          </div>
-          <div>
-            <span class="detail-label">SIZES</span>
-            <span class="detail-value">CONFIRM WITH BRVCE</span>
-          </div>
+          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
+          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
         </div>
 
         <p class="product-price">PRICE COMING SOON</p>
         <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
 
-        <div class="product-actions">
-          <button class="order-button"
-                  onclick="openOrder('SHADOW THEORY')">
-            REQUEST THIS PIECE
-          </button>
+        <div class="product-buttons">
+          <button class="add-button" onclick="addToBag('SHADOW THEORY')">ADD TO BAG</button>
+          <button class="request-button" onclick="requestProduct('SHADOW THEORY')">REQUEST NOW</button>
         </div>
       </div>
     </article>
 
-    <!-- OUTCAST -->
-
     <article class="product-card">
       <div class="product-image-wrap">
         <img class="product-image"
-             src="Brvce%20man.jpg"
-             alt="BRVCE Outcast clothing"
-             loading="lazy">
+          src="Brvce%20man.jpg"
+          alt="BRVCE Outcast"
+          loading="lazy">
       </div>
 
       <div class="product-info">
         <h3 class="product-name">OUTCAST</h3>
-
         <p class="product-description">
           Created around individuality and independence.
           Outcast represents a direction that refuses
@@ -1076,41 +936,30 @@ footer {
         </p>
 
         <div class="product-details">
-          <div>
-            <span class="detail-label">COLOR</span>
-            <span class="detail-value">AS PICTURED</span>
-          </div>
-          <div>
-            <span class="detail-label">SIZES</span>
-            <span class="detail-value">CONFIRM WITH BRVCE</span>
-          </div>
+          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
+          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
         </div>
 
         <p class="product-price">PRICE COMING SOON</p>
         <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
 
-        <div class="product-actions">
-          <button class="order-button"
-                  onclick="openOrder('OUTCAST')">
-            REQUEST THIS PIECE
-          </button>
+        <div class="product-buttons">
+          <button class="add-button" onclick="addToBag('OUTCAST')">ADD TO BAG</button>
+          <button class="request-button" onclick="requestProduct('OUTCAST')">REQUEST NOW</button>
         </div>
       </div>
     </article>
 
-    <!-- ECLIPSE -->
-
     <article class="product-card">
       <div class="product-image-wrap">
         <img class="product-image"
-             src="Brvce%20girl%20.jpg"
-             alt="BRVCE Eclipse clothing"
-             loading="lazy">
+          src="Brvce%20girl%20.jpg"
+          alt="BRVCE Eclipse"
+          loading="lazy">
       </div>
 
       <div class="product-info">
         <h3 class="product-name">ECLIPSE</h3>
-
         <p class="product-description">
           A refined expression with its own identity.
           Eclipse brings a different perspective
@@ -1118,41 +967,30 @@ footer {
         </p>
 
         <div class="product-details">
-          <div>
-            <span class="detail-label">COLOR</span>
-            <span class="detail-value">AS PICTURED</span>
-          </div>
-          <div>
-            <span class="detail-label">SIZES</span>
-            <span class="detail-value">CONFIRM WITH BRVCE</span>
-          </div>
+          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
+          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
         </div>
 
         <p class="product-price">PRICE COMING SOON</p>
         <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
 
-        <div class="product-actions">
-          <button class="order-button"
-                  onclick="openOrder('ECLIPSE')">
-            REQUEST THIS PIECE
-          </button>
+        <div class="product-buttons">
+          <button class="add-button" onclick="addToBag('ECLIPSE')">ADD TO BAG</button>
+          <button class="request-button" onclick="requestProduct('ECLIPSE')">REQUEST NOW</button>
         </div>
       </div>
     </article>
 
-    <!-- MAISON NOIR -->
-
     <article class="product-card">
       <div class="product-image-wrap">
         <img class="product-image"
-             src="Brvce%20boy%20.jpg"
-             alt="BRVCE Maison Noir clothing"
-             loading="lazy">
+          src="Brvce%20boy%20.jpg"
+          alt="BRVCE Maison Noir"
+          loading="lazy">
       </div>
 
       <div class="product-info">
         <h3 class="product-name">MAISON NOIR</h3>
-
         <p class="product-description">
           A distinct addition to the collection.
           Maison Noir reflects the BRVCE approach
@@ -1160,24 +998,16 @@ footer {
         </p>
 
         <div class="product-details">
-          <div>
-            <span class="detail-label">COLOR</span>
-            <span class="detail-value">AS PICTURED</span>
-          </div>
-          <div>
-            <span class="detail-label">SIZES</span>
-            <span class="detail-value">CONFIRM WITH BRVCE</span>
-          </div>
+          <div><span class="detail-label">COLOR</span><span class="detail-value">AS PICTURED</span></div>
+          <div><span class="detail-label">SIZES</span><span class="detail-value">CONFIRM WITH BRVCE</span></div>
         </div>
 
         <p class="product-price">PRICE COMING SOON</p>
         <p class="price-note">FINAL PRICE TO BE CONFIRMED.</p>
 
-        <div class="product-actions">
-          <button class="order-button"
-                  onclick="openOrder('MAISON NOIR')">
-            REQUEST THIS PIECE
-          </button>
+        <div class="product-buttons">
+          <button class="add-button" onclick="addToBag('MAISON NOIR')">ADD TO BAG</button>
+          <button class="request-button" onclick="requestProduct('MAISON NOIR')">REQUEST NOW</button>
         </div>
       </div>
     </article>
@@ -1185,10 +1015,61 @@ footer {
   </div>
 </section>
 
+<!-- LOOKBOOK -->
+
+<section id="lookbook">
+  <p class="section-label">03 / THE LOOKBOOK</p>
+  <h2 class="section-title">A DIFFERENT<br>PERSPECTIVE.</h2>
+  <p class="section-copy">
+    The BRVCE visual archive. A closer look at the
+    pieces and the identity behind the collection.
+  </p>
+
+  <div class="lookbook-grid">
+    <div class="lookbook-item">
+      <img src="Brvce%20women.jpg" alt="Shadow Theory lookbook" loading="lazy">
+      <div class="lookbook-caption">SHADOW THEORY</div>
+    </div>
+
+    <div class="lookbook-item">
+      <img src="Brvce%20man.jpg" alt="Outcast lookbook" loading="lazy">
+      <div class="lookbook-caption">OUTCAST</div>
+    </div>
+
+    <div class="lookbook-item">
+      <img src="Brvce%20girl%20.jpg" alt="Eclipse lookbook" loading="lazy">
+      <div class="lookbook-caption">ECLIPSE</div>
+    </div>
+
+    <div class="lookbook-item">
+      <img src="Brvce%20boy%20.jpg" alt="Maison Noir lookbook" loading="lazy">
+      <div class="lookbook-caption">MAISON NOIR</div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section id="launch">
+  <p class="section-label">04 / THE NEXT CHAPTER</p>
+  <h2 class="section-title">SOMETHING<br>IS COMING.</h2>
+
+  <div class="countdown-panel">
+    <p class="countdown-label">BRVCE COLLECTION LAUNCH</p>
+    <div class="countdown-status" id="countdownStatus">
+      DATE TO BE ANNOUNCED
+    </div>
+    <p class="section-copy" style="margin-left:auto;margin-right:auto">
+      The official launch date will be announced here.
+      Follow BRVCE for updates.
+    </p>
+  </div>
+</section>
+
 <!-- IDENTITY -->
 
 <section id="identity">
-  <p class="section-label">03 / THE IDENTITY</p>
+  <p class="section-label">05 / THE IDENTITY</p>
   <h2 class="section-title">NO RULES.<br>NO LIMITS.</h2>
 
   <div class="editorial-grid">
@@ -1230,50 +1111,85 @@ footer {
   </div>
 </section>
 
+<!-- CUSTOMER REVIEWS -->
+
+<section id="reviews">
+  <p class="section-label">06 / THE COMMUNITY</p>
+  <h2 class="section-title">CUSTOMER<br>VOICES.</h2>
+
+  <div class="review-empty">
+    <h3>THE FIRST WORD IS YOURS.</h3>
+    <p>
+      Customer reviews will appear here as genuine
+      feedback is received. We don't publish invented reviews.
+    </p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section id="newsletter">
+  <p class="section-label">07 / STAY INFORMED</p>
+  <h2 class="section-title">THE BRVCE<br>LETTER.</h2>
+  <p class="section-copy">
+    Collection announcements, brand updates and
+    news from BRVCE. Subscribe to receive updates.
+  </p>
+
+  <div class="newsletter-box">
+    <p>ENTER YOUR EMAIL ADDRESS TO JOIN THE BRVCE MAILING LIST.</p>
+
+    <form id="newsletterForm" class="newsletter-form">
+      <input type="hidden" name="access_key" value="239ed441-3178-421f-a4d5-9b8862498724">
+      <input type="hidden" name="subject" value="New BRVCE Newsletter Subscriber">
+      <input type="hidden" name="from_name" value="BRVCE Newsletter">
+      <input type="checkbox" name="botcheck" style="display:none">
+
+      <input type="email" name="email" placeholder="YOUR EMAIL ADDRESS" required>
+      <button type="submit" id="newsletterButton">SUBSCRIBE</button>
+    </form>
+
+    <div class="newsletter-message" id="newsletterMessage" role="status"></div>
+    <p class="field-note">You can unsubscribe from future updates at any time by contacting BRVCE.</p>
+  </div>
+</section>
+
 <!-- CONTACT -->
 
 <section id="contact">
-  <p class="section-label">04 / CONNECT WITH BRVCE</p>
+  <p class="section-label">08 / CONNECT WITH BRVCE</p>
   <h2 class="section-title">STAY<br>CONNECTED.</h2>
+
   <p class="section-copy">
     Follow the journey. Discover new releases,
     updates and everything happening within BRVCE.
   </p>
 
   <div class="social-links">
-    <a href="https://www.instagram.com/brvce.official/"
-       target="_blank" rel="noopener">INSTAGRAM</a>
-
-    <a href="https://www.tiktok.com/@brvce.official"
-       target="_blank" rel="noopener">TIKTOK</a>
-
-    <a href="https://www.pinterest.com/brvce.official/"
-       target="_blank" rel="noopener">PINTEREST</a>
-
-    <a href="https://wa.me/264816958435"
-       target="_blank" rel="noopener">WHATSAPP</a>
+    <a href="https://www.instagram.com/brvce.official/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.tiktok.com/@brvce.official" target="_blank" rel="noopener">TIKTOK</a>
+    <a href="https://www.pinterest.com/brvce.official/" target="_blank" rel="noopener">PINTEREST</a>
+    <a href="https://wa.me/264816958435" target="_blank" rel="noopener">WHATSAPP</a>
   </div>
 </section>
 
 <!-- TEAM -->
 
-<section>
-  <p class="section-label">05 / THE PEOPLE BEHIND BRVCE</p>
+<section id="team">
+  <p class="section-label">09 / THE PEOPLE BEHIND BRVCE</p>
   <h2 class="section-title">THE TEAM.</h2>
 
   <div class="people-links">
     <div class="person">
       <small>FOUNDER</small>
       <h3>YSL.KXNGSTON</h3>
-      <a href="https://www.instagram.com/ysl.kxngston/"
-         target="_blank" rel="noopener">@YSL.KXNGSTON ↗</a>
+      <a href="https://www.instagram.com/ysl.kxngston/" target="_blank" rel="noopener">@YSL.KXNGSTON ↗</a>
     </div>
 
     <div class="person">
       <small>CO-FOUNDER</small>
       <h3>LABENJMIN15K</h3>
-      <a href="https://www.instagram.com/labenjmin15k/"
-         target="_blank" rel="noopener">@LABENJMIN15K ↗</a>
+      <a href="https://www.instagram.com/labenjmin15k/" target="_blank" rel="noopener">@LABENJMIN15K ↗</a>
     </div>
   </div>
 </section>
@@ -1291,108 +1207,77 @@ footer {
   <p class="copyright">© 2026 BRVCE. ALL RIGHTS RESERVED.</p>
 </footer>
 
-<!-- ORDER FORM -->
+<!-- SHOPPING BAG AND ORDER MODAL -->
 
 <div class="modal" id="orderModal">
   <div class="modal-content">
 
-    <button class="close-modal"
-            onclick="closeOrder()"
-            aria-label="Close order form">&times;</button>
+    <button class="close-modal" onclick="closeOrder()" aria-label="Close">&times;</button>
 
     <h2>BRVCE.</h2>
-    <p>SUBMIT YOUR ORDER REQUEST BELOW.</p>
+    <p class="modal-intro">YOUR SELECTED PIECES.</p>
 
-    <div class="selected-product">
-      <strong id="selectedProductName">SELECTED PIECE</strong>
-      <p id="selectedProductDescription">
-        Your selected BRVCE piece will appear here.
-      </p>
-      <p>PRICE: COMING SOON</p>
+    <div id="bagItems">
+      <div class="bag-empty">YOUR BAG IS CURRENTLY EMPTY.</div>
     </div>
 
-    <form id="orderForm"
-          action="https://api.web3forms.com/submit"
-          method="POST">
+    <div class="stock-warning">
+      <strong>STOCK AVAILABILITY NOTICE</strong>
+      <p>
+        Your selected items may be out of stock.
+        BRVCE will confirm availability before accepting your order.
+        Submitting this form does not guarantee availability.
+      </p>
+    </div>
 
-      <input type="hidden" name="access_key"
-             value="239ed441-3178-421f-a4d5-9b8862498724">
+    <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
 
-      <input type="hidden" name="subject"
-             value="New BRVCE Clothing Order">
-
-      <input type="hidden" name="from_name"
-             value="BRVCE Website">
-
+      <input type="hidden" name="access_key" value="239ed441-3178-421f-a4d5-9b8862498724">
+      <input type="hidden" name="subject" value="New BRVCE Clothing Order Request">
+      <input type="hidden" name="from_name" value="BRVCE Website">
+      <input type="hidden" name="bag_items" id="bagItemsField">
       <input type="checkbox" name="botcheck" style="display:none">
 
       <div class="form-field">
-        <label for="customerItem">CLOTHING ITEM</label>
-        <select id="customerItem" name="clothing_item" required>
-          <option value="">SELECT AN ITEM</option>
-          <option value="SHADOW THEORY">SHADOW THEORY</option>
-          <option value="OUTCAST">OUTCAST</option>
-          <option value="ECLIPSE">ECLIPSE</option>
-          <option value="MAISON NOIR">MAISON NOIR</option>
-        </select>
-      </div>
-
-      <div class="stock-warning" id="stockWarning">
-        <strong>STOCK AVAILABILITY NOTICE</strong>
-        <p>
-          Please note that your selected item may be out of stock.
-          BRVCE will confirm availability before your order is accepted.
-          Submitting this form does not guarantee that the item is available.
-        </p>
-      </div>
-
-      <div class="form-field">
         <label for="customerSize">SIZE PREFERENCE</label>
-        <input type="text" id="customerSize"
-               name="size_preference"
-               placeholder="Enter your preferred size">
-        <p class="field-note">
-          Optional. BRVCE will confirm available sizes with you.
-        </p>
+        <input type="text" id="customerSize" name="size_preference" placeholder="Enter preferred sizes">
+        <p class="field-note">Optional. BRVCE will confirm available sizes.</p>
       </div>
 
       <div class="form-field">
         <label for="customerName">FULL NAME</label>
-        <input type="text" id="customerName" name="name"
-               placeholder="Enter your full name" required>
+        <input type="text" id="customerName" name="name" placeholder="Your full name" required>
       </div>
 
       <div class="form-field">
         <label for="customerEmail">GMAIL ADDRESS</label>
         <input type="email" id="customerEmail" name="email"
-               placeholder="example@gmail.com"
-               pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
-               title="Please enter a Gmail address ending in @gmail.com"
-               required>
+          placeholder="example@gmail.com"
+          pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+          title="Enter a Gmail address ending in @gmail.com"
+          required>
       </div>
 
       <div class="form-field">
         <label for="customerPhone">PHONE NUMBER</label>
         <input type="tel" id="customerPhone" name="phone"
-               placeholder="+264..."
-               pattern="\+[1-9][0-9]{7,14}"
-               title="Enter your international phone number starting with +"
-               required>
+          placeholder="+264..."
+          pattern="\+[1-9][0-9]{7,14}"
+          title="Enter an international number starting with +"
+          required>
       </div>
 
       <div class="form-field">
-        <label for="customerMessage">ADDITIONAL DETAILS (OPTIONAL)</label>
+        <label for="customerMessage">ADDITIONAL DETAILS</label>
         <textarea id="customerMessage" name="message"
-                  placeholder="Any additional details about your order?"></textarea>
+          placeholder="Any additional details?"></textarea>
       </div>
 
       <button type="submit" class="submit-button" id="submitButton">
-        SUBMIT ORDER
+        SUBMIT ORDER REQUEST
       </button>
 
-      <div class="form-message" id="formMessage"
-           role="status" aria-live="polite"></div>
-
+      <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
     </form>
   </div>
 </div>
@@ -1409,146 +1294,230 @@ footer {
 </audio>
 
 <script>
-const modal = document.getElementById('orderModal');
-const itemSelect = document.getElementById('customerItem');
-const stockWarning = document.getElementById('stockWarning');
+/* PRODUCT INFORMATION */
 
 const productDescriptions = {
-  'SHADOW THEORY':
-    'A statement in understated expression. Shadow Theory brings a distinctive presence to the BRVCE collection.',
-
-  'OUTCAST':
-    'Created around individuality and independence. Outcast represents a direction that refuses to follow the expected.',
-
-  'ECLIPSE':
-    'A refined expression with its own identity. Eclipse brings a different perspective to the BRVCE archive.',
-
-  'MAISON NOIR':
-    'A distinct addition to the collection. Maison Noir reflects the BRVCE approach to modern independent fashion.'
+  "SHADOW THEORY":"A statement in understated expression. Shadow Theory brings a distinctive presence to the BRVCE collection.",
+  "OUTCAST":"Created around individuality and independence. Outcast represents a direction that refuses to follow the expected.",
+  "ECLIPSE":"A refined expression with its own identity. Eclipse brings a different perspective to the BRVCE archive.",
+  "MAISON NOIR":"A distinct addition to the collection. Maison Noir reflects the BRVCE approach to modern independent fashion."
 };
 
-function updateSelectedProduct() {
-  const item = itemSelect.value;
+/* SHOPPING BAG */
 
-  document.getElementById('selectedProductName').textContent =
-    item || 'SELECTED PIECE';
+let bag = [];
 
-  document.getElementById('selectedProductDescription').textContent =
-    productDescriptions[item] ||
-    'Select a piece from the collection to see its description.';
+const modal = document.getElementById("orderModal");
+const bagItems = document.getElementById("bagItems");
+const bagCount = document.getElementById("bagCount");
+const bagItemsField = document.getElementById("bagItemsField");
+
+function updateBag() {
+  bagCount.textContent = bag.length;
+
+  if (bag.length === 0) {
+    bagItems.innerHTML = '<div class="bag-empty">YOUR BAG IS CURRENTLY EMPTY. ADD A PIECE FROM THE COLLECTION.</div>';
+  } else {
+    bagItems.innerHTML = bag.map((item,index) => `
+      <div class="bag-item">
+        <strong>${item}</strong>
+        <button type="button" class="remove-item" onclick="removeFromBag(${index})">REMOVE</button>
+      </div>
+    `).join("");
+  }
+
+  bagItemsField.value = bag.join(", ");
 }
 
-function openOrder(item) {
-  modal.classList.add('active');
-  itemSelect.value = item;
-  stockWarning.style.display = 'block';
+function addToBag(item) {
+  if (!bag.includes(item)) {
+    bag.push(item);
+    updateBag();
+    alert(item + " ADDED TO YOUR BRVCE BAG.");
+  } else {
+    alert(item + " IS ALREADY IN YOUR BAG.");
+  }
+}
 
-  updateSelectedProduct();
+function removeFromBag(index) {
+  bag.splice(index,1);
+  updateBag();
+}
 
-  const message = document.getElementById('formMessage');
-  message.className = 'form-message';
-  message.textContent = '';
+function openBag() {
+  modal.classList.add("active");
+  updateBag();
+  document.body.style.overflow = "hidden";
+}
 
-  document.body.style.overflow = 'hidden';
-
-  document.getElementById('customerSize').value = '';
-  document.getElementById('customerName').focus();
+function requestProduct(item) {
+  if (!bag.includes(item)) bag.push(item);
+  updateBag();
+  openBag();
 }
 
 function closeOrder() {
-  modal.classList.remove('active');
-  document.body.style.overflow = '';
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
 }
 
-itemSelect.addEventListener('change', updateSelectedProduct);
-
-modal.addEventListener('click', function(event) {
+modal.addEventListener("click",function(event) {
   if (event.target === modal) closeOrder();
 });
 
-document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape' && modal.classList.contains('active')) {
+document.addEventListener("keydown",function(event) {
+  if (event.key === "Escape" && modal.classList.contains("active")) {
     closeOrder();
   }
 });
 
 /* ORDER SUBMISSION */
 
-const orderForm = document.getElementById('orderForm');
-const submitButton = document.getElementById('submitButton');
-const formMessage = document.getElementById('formMessage');
+const orderForm = document.getElementById("orderForm");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
 
-orderForm.addEventListener('submit', async function(event) {
+orderForm.addEventListener("submit",async function(event) {
   event.preventDefault();
+
+  if (bag.length === 0) {
+    formMessage.textContent = "PLEASE ADD AT LEAST ONE PIECE TO YOUR BAG.";
+    formMessage.className = "form-message error";
+    return;
+  }
 
   if (!orderForm.reportValidity()) return;
 
+  bagItemsField.value = bag.join(", ");
   submitButton.disabled = true;
-  submitButton.textContent = 'SENDING...';
+  submitButton.textContent = "SENDING...";
 
-  formMessage.className = 'form-message';
-  formMessage.textContent = '';
+  formMessage.className = "form-message";
+  formMessage.textContent = "";
 
   try {
-    const formData = new FormData(orderForm);
-
-    const response = await fetch(
-      'https://api.web3forms.com/submit',
-      {
-        method: 'POST',
-        body: formData
-      }
-    );
+    const response = await fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      body:new FormData(orderForm)
+    });
 
     const result = await response.json();
 
     if (response.ok && result.success) {
-      formMessage.textContent =
-        'YOUR ORDER REQUEST HAS BEEN SENT. BRVCE WILL CONTACT YOU.';
+      formMessage.textContent = "YOUR REQUEST HAS BEEN SENT. BRVCE WILL CONTACT YOU TO CONFIRM AVAILABILITY.";
+      formMessage.className = "form-message success";
 
-      formMessage.className = 'form-message success';
+      bag = [];
+      updateBag();
       orderForm.reset();
-      updateSelectedProduct();
-
     } else {
-      throw new Error(result.message || 'Unable to send your order.');
+      throw new Error("Submission failed");
     }
-
-  } catch (error) {
-    formMessage.textContent =
-      'YOUR ORDER COULD NOT BE SENT. PLEASE CHECK YOUR CONNECTION AND TRY AGAIN.';
-
-    formMessage.className = 'form-message error';
-
+  } catch(error) {
+    formMessage.textContent = "YOUR REQUEST COULD NOT BE SENT. CHECK YOUR CONNECTION AND TRY AGAIN.";
+    formMessage.className = "form-message error";
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = 'SUBMIT ORDER';
+    submitButton.textContent = "SUBMIT ORDER REQUEST";
+  }
+});
+
+/* NEWSLETTER */
+
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterButton = document.getElementById("newsletterButton");
+const newsletterMessage = document.getElementById("newsletterMessage");
+
+newsletterForm.addEventListener("submit",async function(event) {
+  event.preventDefault();
+
+  if (!newsletterForm.reportValidity()) return;
+
+  newsletterButton.disabled = true;
+  newsletterButton.textContent = "SENDING...";
+
+  newsletterMessage.className = "newsletter-message";
+  newsletterMessage.textContent = "";
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      body:new FormData(newsletterForm)
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      newsletterMessage.textContent = "THANK YOU. YOU HAVE BEEN ADDED TO THE BRVCE NEWSLETTER.";
+      newsletterMessage.className = "newsletter-message success";
+      newsletterForm.reset();
+    } else {
+      throw new Error("Newsletter submission failed");
+    }
+  } catch(error) {
+    newsletterMessage.textContent = "WE COULD NOT COMPLETE YOUR SIGN-UP. PLEASE TRY AGAIN.";
+    newsletterMessage.className = "newsletter-message error";
+  } finally {
+    newsletterButton.disabled = false;
+    newsletterButton.textContent = "SUBSCRIBE";
   }
 });
 
 /* MUSIC PLAYER */
 
-const audio = document.getElementById('brvce-audio');
-const musicToggle = document.getElementById('musicToggle');
+const audio = document.getElementById("brvce-audio");
+const musicToggle = document.getElementById("musicToggle");
 
-musicToggle.addEventListener('click', async function() {
+musicToggle.addEventListener("click",async function() {
   if (audio.paused) {
     try {
       await audio.play();
-      musicToggle.textContent = 'Ⅱ';
-      musicToggle.setAttribute('aria-label', 'Pause music');
-
-    } catch (error) {
-      musicToggle.textContent = '▶';
-      musicToggle.setAttribute('aria-label', 'Play music');
+      musicToggle.textContent = "Ⅱ";
+      musicToggle.setAttribute("aria-label","Pause music");
+    } catch(error) {
+      musicToggle.textContent = "▶";
+      musicToggle.setAttribute("aria-label","Play music");
     }
-
   } else {
     audio.pause();
-    musicToggle.textContent = '▶';
-    musicToggle.setAttribute('aria-label', 'Play music');
+    musicToggle.textContent = "▶";
+    musicToggle.setAttribute("aria-label","Play music");
   }
 });
+
+/* LAUNCH DATE
+   Add a confirmed date below when BRVCE announces one.
+   Format: new Date("2027-03-01T00:00:00")
+*/
+
+const launchDate = null;
+
+if (launchDate) {
+  const status = document.getElementById("countdownStatus");
+
+  function updateCountdown() {
+    const distance = launchDate.getTime() - Date.now();
+
+    if (distance <= 0) {
+      status.textContent = "THE COLLECTION IS HERE";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance / (1000*60*60)) % 24);
+    const minutes = Math.floor((distance / (1000*60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    status.textContent = `${days} DAYS / ${hours} HRS / ${minutes} MIN / ${seconds} SEC`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+}
+
+/* INITIALISE */
+
+updateBag();
 </script>
 
 </body>
